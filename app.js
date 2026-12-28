@@ -616,7 +616,8 @@ function mostrarFicha(lote, camp) {
   const v = wavg(rs);
   el.innerHTML =
     `<div class="ficha-cab"><div><span class="ficha-titulo">Lote ${esc(lote)} · ${esc(camp)}</span>` +
-    `<strong>${v == null ? "Sin rendimiento" : fmt(v) + " kg/ha"}</strong></div>` +
+    `<strong>${v == null ? "Sin rendimiento" : fmt(v) + " kg/ha"}</strong>` +
+    `<span class="ficha-titulo">${rs.length > 1 ? "Promedio de " + rs.length + " cultivos en la misma celda" : "Un cultivo en esta celda"}</span></div>` +
     `<button type="button" class="secundario" data-ver-lote="${esc(lote)}">Ver todo el lote</button></div>` +
     "<ul>" + rs.map((r) =>
       `<li><span>${esc(r.cultivo)}</span><span class="num">${r.rend == null ? "sin cosecha" : fmt(r.rend) + " kg/ha"}</span>` +
