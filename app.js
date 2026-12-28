@@ -377,11 +377,11 @@ function antecesor() {
   for (const lote in porLote) {
     const rs = porLote[lote];
     const campanas = [...new Set(rs.map((r) => r.campana))].sort();
-    const basesPor = {};
-    for (const r of rs) (basesPor[r.campana] ||= new Set()).add(r.base);
+    const cultivosPor = {};
+    for (const r of rs) (cultivosPor[r.campana] ||= new Set()).add(r.cultivo);
     campanas.forEach((c, i) => {
       if (i === 0) return;
-      const prev = [...basesPor[campanas[i - 1]]];
+      const prev = [...cultivosPor[campanas[i - 1]]];
       for (const r of rs) {
         if (r.campana !== c || r.base !== target || r.rend == null) continue;
         for (const p of prev) (grupos[p] ||= []).push(r);
@@ -417,8 +417,82 @@ function desvios() {
     : "<p class='nota'>Sin registros con los filtros actuales.</p>");
 }
 
+// ---------- pastura y pastoreo ----------
+
+const SIN_CULTIVO = ["Pastura", "Campo natural", "Sin cultivo"];
+
+function pasturaYPastoreo() {
+  const porLote = {};
+  for (const r of DATA) (porLote[r.lote] ||= []).push(r);
+
+  const filasLotes = [];
+  const despuesPastura = {};
+  const pastoreo = [];
+
+  for (const lote in porLote) {
+    const rs = porLote[lote];
+    const campanas = [...new Set(rs.map((r) => r.campana))].sort();
+    const porCamp = {};
+    for (const r of rs) (porCamp[r.campana] ||= []).push(r);
+
+    const campPastura = campanas.filter((c) => porCamp[c].some((r) => r.base === "Pastura")).length;
+    const campCultivo = campanas.filter((c) => porCamp[c].some((r) => !SIN_CULTIVO.includes(r.base))).length;
+    filasLotes.push({ lote, campPastura, campCultivo });
+
+    campanas.forEach((c, i) => {
+      if (i === 0) return;
+      const previas = porCamp[campanas[i - 1]];
+      const actuales = porCamp[c];
+      const vienePastura = previas.some((r) => r.base === "Pastura");
+      for (const cur of actuales) {
+        if (cur.rend == null || SIN_CULTIVO.includes(cur.base)) continue;
+        if (vienePastura) (despuesPastura[cur.cultivo] ||= []).push(cur);
+        for (const prev of previas) {
+          if (prev.base === "Avena" && prev.rend == null) {
+            pastoreo.push({ lote, campana: cur.campana, avena: prev.cultivo, sig: cur.cultivo, rend: cur.rend, ha: cur.ha });
+          }
+        }
+      }
+    });
+  }
+
+  // Pastura y campañas por lote
+  filasLotes.sort((a, b) => coll.compare(a.lote, b.lote));
+  $("#pastura-lotes").innerHTML =
+    `<table><thead><tr><th>Lote</th><th class="num">Campañas en pastura</th><th class="num">Campañas con cultivo</th></tr></thead><tbody>` +
+    filasLotes.map((f) => `<tr><td>${esc(f.lote)}</td><td class="num">${fmt(f.campPastura)}</td><td class="num">${fmt(f.campCultivo)}</td></tr>`).join("") +
+    "</tbody></table>";
+
+  // Cultivos después de pastura
+  const filasDespues = Object.entries(despuesPastura)
+    .map(([nombre, arr]) => ({ nombre, n: arr.length, v: wavg(arr) }))
+    .sort((a, b) => (b.v ?? 0) - (a.v ?? 0));
+  $("#pastura-despues").innerHTML = filasDespues.length
+    ? `<table><thead><tr><th>Cultivo después de pastura</th><th class="num">Registros</th><th class="num">kg/ha</th></tr></thead><tbody>` +
+      filasDespues.map((f) => `<tr><td>${esc(f.nombre)}</td><td class="num">${fmt(f.n)}</td><td class="num">${fmt(f.v)}</td></tr>`).join("") +
+      "</tbody></table>"
+    : "<p class='nota'>Sin cultivos cosechados después de pastura.</p>";
+
+  // Combinaciones avena pastoreada → cultivo siguiente
+  const combos = {};
+  for (const p of pastoreo) (combos[p.avena + " → " + p.sig] ||= []).push(p);
+  const filasComb = Object.entries(combos)
+    .map(([k, arr]) => ({ k, n: arr.length, v: wavg(arr), arr }))
+    .sort((a, b) => (b.v ?? 0) - (a.v ?? 0));
+  $("#pastoreo-avena").innerHTML = filasComb.length
+    ? `<table><thead><tr><th>Combinación</th><th class="num">Registros</th><th class="num">kg/ha</th></tr></thead><tbody>` +
+      filasComb.map((f) => `<tr><td>${esc(f.k)}</td><td class="num">${fmt(f.n)}</td><td class="num">${fmt(f.v)}</td></tr>`).join("") +
+      "</tbody></table>" +
+      `<h3 class="sub-h">Detalle por lote y campaña</h3><div class="tabla-scroll"><table><thead><tr><th>Lote</th><th>Campaña</th><th>Avena pastoreada</th><th>Cultivo siguiente</th><th class="num">kg/ha</th></tr></thead><tbody>` +
+      pastoreo.sort((a, b) => coll.compare(a.lote, b.lote) || a.campana.localeCompare(b.campana))
+        .map((p) => `<tr><td>${esc(p.lote)}</td><td>${esc(p.campana)}</td><td>${esc(p.avena)}</td><td>${esc(p.sig)}</td><td class="num">${fmt(p.rend)}</td></tr>`).join("") +
+      "</tbody></table></div>"
+    : "<p class='nota'>Sin avenas pastoreadas registradas.</p>";
+}
+
 function render() {
   const rs = filtrar(true);
+  pasturaYPastoreo();
   poblarAnalisis();
   analisis();
   kpis(rs);
