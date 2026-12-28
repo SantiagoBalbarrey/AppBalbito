@@ -1,66 +1,83 @@
-# App de rotaciones y rendimientos
+# Rotaciones y Rendimientos
 
-Tablero web de seguimiento agronómico del campo **Las 2 N**. Muestra el historial de cultivos, rendimientos, superficies y eventos climáticos por lote y por campaña, con filtros y gráficos.
+Tablero para ver la historia productiva de un campo: qué se sembró en cada lote, en qué campaña, cuánto rindió y qué eventos climáticos hubo. Se actualiza solo a partir de una planilla de Google Sheets, así que quien carga los datos no necesita tocar esta app.
 
-Los datos viven en una planilla de Google Sheets. La app los lee directamente de esa planilla, así que cada cambio que se carga en la planilla aparece en el tablero sin tocar el código.
+Se publica como sitio estático con GitHub Pages. No tiene servidor, base de datos ni inicio de sesión.
 
 ## Qué muestra
 
-- **Indicadores generales:** cantidad de lotes, hectáreas, rendimiento promedio y eventos registrados, según los filtros activos.
-- **Rendimiento por campaña:** evolución del rendimiento promedio de los cultivos principales a lo largo de las campañas.
-- **Rendimiento por lote:** comparación entre lotes para el cultivo y la campaña seleccionados.
-- **Eventos climáticos:** cantidad de eventos por tipo (granizo, seca, ramularia, helada y viento) y su relación con el rendimiento.
-- **Mapa de calor:** rendimiento de cada lote a lo largo de las campañas, para un cultivo elegido.
-- **Impacto de eventos:** rendimiento promedio con y sin cada evento, por cultivo.
-- **Tabla por cultivo:** resumen de registros, hectáreas y rendimiento promedio de cada cultivo.
-- **Detalle de registros:** tabla completa con búsqueda libre.
+- **Resumen:** cuatro cifras (lotes, hectáreas, rendimiento promedio y eventos), el mapa del campo con el rendimiento de cada lote en cada campaña, el gráfico de rendimiento por campaña y el ranking de lotes.
+- **Por lote:** rendimiento por cultivo y campañas frente al promedio histórico del cultivo.
+- **Rotación:** historial de cada lote, con alerta cuando un cultivo se repite en campañas seguidas, y el efecto del cultivo anterior sobre el rendimiento.
+- **Pastura:** campañas en pastura por lote, qué se sembró después y el rendimiento de las avenas pastoreadas con el cultivo que siguió.
+- **Eventos:** eventos climáticos por campaña (granizo, seca, ramularia, helada, viento) y el impacto medido frente a campañas sin evento.
+- **Detalle:** todos los registros de la planilla, con buscador.
 
-## Filtros
+## Cómo se usa
 
-- **Campaña:** una campaña o todas.
-- **Cultivo:** agrupado por cultivo principal (Soja, Maíz, Avena, Cebada, Trigo, Vicia, Ryegrass, Sorgo forrajero, Girasol, Remolacha forrajera, Pastura, etc.).
-- **Tipo de cultivo:** aparece cuando el cultivo principal tiene variedades (por ejemplo, Avena con barbecho, Avena cosecha directa, Avena voleada sobre maíz). Permite ver una variedad dentro del cultivo principal.
-- **Lote:** un lote o todos.
+Los filtros de la izquierda (campaña, cultivo, tipo de cultivo y lote) cambian todo el tablero a la vez. Los filtros activos aparecen arriba como pastillas que se quitan con un toque.
 
-El botón **Limpiar filtros** vuelve todo a su estado inicial.
+Se puede interactuar directamente con los gráficos y el mapa:
+
+- Tocar una **barra** del ranking filtra ese lote.
+- Tocar un **punto** del gráfico de campañas filtra esa campaña.
+- Tocar el **nombre de un lote** en el mapa filtra ese lote.
+- Tocar una **celda** del mapa abre su ficha con los cultivos de ese lote en esa campaña y sus rendimientos.
+
+Cuando hay un cultivo elegido, la cifra de rendimiento promedio muestra cuánto se aleja del promedio histórico de ese cultivo.
 
 ## Fuente de datos
 
-La app lee la pestaña **Tabla** de la planilla de Google Sheets del campo, publicada como CSV. Cada fila es un registro con las siguientes columnas:
+La fuente es una pestaña de Google Sheets publicada como CSV. Cada vez que se abre la app o se toca **Actualizar**, se lee la versión más reciente de la planilla.
 
-| Columna | Contenido |
+Si la planilla no se puede leer, la app usa `data.csv`, una copia local que se actualiza a mano. En la barra lateral se indica cuál de las dos fuentes está en uso.
+
+### Cómo cargar datos en la planilla
+
+Cada fila es un cultivo de un lote en una campaña, con estas columnas:
+
+| Columna | Qué poner |
 |---|---|
-| Lote | Número o código del lote (por ejemplo `1a`, `19`, `7aa`) |
-| Campaña | Período en formato `AAAA-AAAA` |
-| Cultivo | Nombre del cultivo o variedad |
-| Rendimiento (kg/ha) | Rendimiento de la campaña. Vacío cuando no corresponde (por ejemplo, pasturas) |
-| Hectáreas (ha) | Superficie del lote en esa campaña |
-| Eventos | Eventos climáticos de la campaña, separados por coma |
+| Lote | Número o número con letra (`1a`, `4b`, `19`). Los sublotes van con su letra. |
+| Campaña | Formato `AAAA-AAAA`, por ejemplo `2024-2025`. |
+| Cultivo | Nombre del cultivo, como en el resto de la planilla. |
+| Rendimiento (kg/ha) | Número con coma decimal. Dejar vacío si no hubo cosecha. Poner `0` si el cultivo se perdió. |
+| Hectáreas (ha) | Superficie del sector. |
+| Eventos | Eventos separados por coma: `Granizo, Seca, Ramularia, Helada, Viento`. |
 
-Si la planilla no está disponible, la app usa una copia local (`data.csv`) con la última versión exportada.
+Reglas que la app supone:
 
-## Criterios de cálculo
+- **Pastura** no es un cultivo: no lleva rendimiento.
+- **Campo natural** y **Sin cultivo** tampoco cuentan como cultivo.
+- Una avena pastoreada se carga sin rendimiento, con el nombre que indica que fue pastoreada.
+- La planilla usa coma como separador decimal. Un punto se interpreta como separador de miles.
 
-- **Hectáreas:** se cuenta una vez cada combinación de lote, campaña y superficie. Cuando un lote tiene subsectores con superficies distintas en la misma campaña, se suman.
-- **Rendimiento promedio:** promedio ponderado por hectárea, usando solo los registros con rendimiento cargado.
-- **Eventos:** se cuenta cada evento registrado en la fila correspondiente.
+## Cómo se calculan las cifras
+
+- **Rendimiento promedio:** ponderado por hectárea. Un lote de 100 ha pesa más que uno de 10 ha.
+- **Hectáreas:** cada sector de un lote se suma una sola vez por campaña, aunque se hayan sembrado varios cultivos en ese mismo sector.
+- **Sin rendimiento:** los registros con rendimiento vacío no entran en los promedios. Los registros con `0` sí entran, porque cuentan como cultivo perdido.
+- **Doble cultivo:** cuando en una campaña un lote tiene dos cultivos (por ejemplo cebada cosechada y soja de segunda), la ficha los muestra por separado. Nunca se promedian entre sí.
+- **Cultivos agrupados:** los nombres con detalle entre paréntesis, como `Avena (con barbecho)`, se agrupan bajo su cultivo principal para los filtros. El segundo filtro, **Tipo de cultivo**, aparece cuando un cultivo tiene más de una variante.
 
 ## Estructura del proyecto
 
 ```
-index.html   Estructura de la página
-style.css    Estilos
-app.js       Lectura de datos, cálculos, filtros y gráficos
-config.js    Enlace a la planilla y título del tablero
-data.csv     Copia local de respaldo
-README.md    Este documento
+index.html   Estructura de la página: barra lateral, pestañas y paneles.
+style.css    Estilos y diseño responsive.
+app.js       Lectura de datos, filtros, gráficos, tablas e interacción.
+config.js    Enlace a la planilla publicada y título.
+data.csv     Copia local de respaldo de la planilla.
 ```
 
-No requiere instalación ni compilación. Son archivos estáticos que se ejecutan en el navegador.
+## Publicar o modificar
+
+1. En la planilla, publicar la pestaña "Tabla" como CSV (Archivo › Compartir › Publicar en la web) y pegar el enlace en `config.js`, en `sheetCsvUrl`.
+2. Para ver la app en local, abrir `index.html` con un servidor de archivos estáticos (por ejemplo `python3 -m http.server`).
+3. Para publicar, subir el repositorio a GitHub y activar GitHub Pages desde la rama `main`, carpeta raíz.
+
+Cuando se cambian los archivos `app.js` o `style.css`, conviene subir el número de versión en `index.html` (`?v=7`, `?v=8`, etc.) para que el navegador no use la versión anterior guardada.
 
 ## Tecnologías
 
-- HTML, CSS y JavaScript sin frameworks.
-- [Chart.js](https://www.chartjs.org/) 4.4.1 para los gráficos.
-- [PapaParse](https://www.papaparse.com/) 5.4.1 para leer el CSV.
-- Publicado con GitHub Pages.
+HTML, CSS y JavaScript sin frameworks. [Chart.js](https://www.chartjs.org/) para los gráficos y [PapaParse](https://www.papaparse.com/) para leer el CSV. Tipografías Instrument Serif y Hanken Grotesk.
