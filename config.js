@@ -5,5 +5,5 @@
 const CONFIG = {
   sheetCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSxLyfRSqa-pDPpmJT-Bx1o3z7OiVv4gQvLSdAR4rbXWDlf64h6B0Y0b9CnYOdgngN5zaeQgaPIWkgv/pub?gid=1419479729&single=true&output=csv",
   fallbackCsv: "data.csv",
-  titulo: "Las 2 N · Rotaciones y rendimientos"
+  titulo: "Rotaciones y Rendimientos"
 };
