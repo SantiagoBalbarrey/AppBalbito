@@ -90,3 +90,5 @@ footer { padding: 14px 24px 28px; color: var(--gris); font-size: .8rem; }
 @media (max-width: 640px) {
   .chart-box, .chart-box.alto { height: 280px; }
 }
+
+.filtros label[hidden] { display: none; }

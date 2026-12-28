@@ -101,6 +101,7 @@ function poblarFiltros() {
   };
   opts($("#f-campana"), cam, "Todas", $("#f-campana").value);
   opts($("#f-cultivo"), bases, "Todos", $("#f-cultivo").value);
+  poblarTipos();
   opts($("#f-lote"), lotes, "Todos", $("#f-lote").value);
 
   // Cultivo del mapa de calor: sin opción "Todos", con Soja por defecto
@@ -110,14 +111,37 @@ function poblarFiltros() {
   hm.value = previoHm && bases.includes(previoHm) ? previoHm : (bases.includes("Soja") ? "Soja" : bases[0]);
 }
 
+// Segundo filtro: variedades del cultivo principal elegido (ej. tipos de avena)
+function poblarTipos() {
+  const base = $("#f-cultivo").value;
+  const el = $("#f-tipo");
+  const lbl = $("#lbl-tipo");
+  const previo = el.value;
+  const tipos = base === "Todos"
+    ? []
+    : [...new Set(DATA.filter((r) => r.base === base).map((r) => r.cultivo))].filter(Boolean).sort(coll.compare);
+  if (tipos.length < 2) {
+    lbl.hidden = true;
+    el.innerHTML = "";
+    return;
+  }
+  el.innerHTML = [`<option value="Todos">Todos</option>`]
+    .concat(tipos.map((v) => `<option value="${esc(v)}">${esc(v)}</option>`))
+    .join("");
+  if (previo && tipos.includes(previo)) el.value = previo;
+  lbl.hidden = false;
+}
+
 function filtrar(conCultivo = true) {
   const c = $("#f-campana").value;
   const b = $("#f-cultivo").value;
   const l = $("#f-lote").value;
+  const t = $("#lbl-tipo").hidden ? "Todos" : $("#f-tipo").value;
   return DATA.filter(
     (r) =>
       (c === "Todas" || r.campana === c) &&
       (!conCultivo || b === "Todos" || r.base === b) &&
+      (!conCultivo || t === "Todos" || r.cultivo === t) &&
       (l === "Todos" || r.lote === l)
   );
 }
@@ -350,12 +374,14 @@ async function cargar() {
 
 function iniciar() {
   $("#titulo").textContent = CONFIG.titulo;
-  for (const id of ["#f-campana", "#f-cultivo", "#f-lote"]) $(id).addEventListener("change", render);
+  $("#f-cultivo").addEventListener("change", () => { poblarTipos(); render(); });
+  for (const id of ["#f-campana", "#f-tipo", "#f-lote"]) $(id).addEventListener("change", render);
   $("#hm-cultivo").addEventListener("change", mapaCalor);
   $("#buscar").addEventListener("input", () => tablaDetalle(filtrar(true)));
   $("#limpiar").addEventListener("click", () => {
     $("#f-campana").value = "Todas";
     $("#f-cultivo").value = "Todos";
+    poblarTipos();
     $("#f-lote").value = "Todos";
     render();
   });
