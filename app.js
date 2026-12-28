@@ -161,12 +161,151 @@ function pintarCampana() {
   ];
 
   $("#campana").innerHTML =
-    `<p class="superficie"><strong>${fmtHa(hectareas(rs))}</strong> ha en ${plural(new Set(rs.map((r) => r.lote)).size, "lote", "lotes")}</p>` +
+    `<p class="superficie"><strong>${fmtHa(hectareas(rs))}</strong> ha en ${plural(new Set(rs.map((r) => r.lote)).size, "lote", "lotes")}</p>` + lluviaCampana(c) +
     (cosechas.length
       ? `<h3>Lo que se cosechó</h3><ul class="cultivos">${cosechas.map(fila).join("")}</ul><p class="nota">El porcentaje compara con el promedio histórico del cultivo en el campo.</p>`
       : `<p class="aviso">Esta campaña todavía no tiene rindes cargados.</p>`) +
     (resto.length ? `<h3>${cosechas.length ? "Sin cosecha cargada" : "Lo que figura en los lotes"}</h3><ul class="cultivos sin">${resto.map(fila).join("")}</ul>` : "") +
     (avisos.length ? `<h3>Para tener en cuenta</h3><ul class="avisos">${avisos.join("")}</ul>` : "");
+}
+
+// ---------- lluvia ----------
+
+const MESES = ["Jul", "Ago", "Sep", "Oct", "Nov", "Dic", "Ene", "Feb", "Mar", "Abr", "May", "Jun"];
+const MES_LARGO = ["julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre", "enero", "febrero", "marzo", "abril", "mayo", "junio"];
+// Meses en que el agua más pesa en el rinde (posición dentro de MESES)
+const CRITICOS = { "Soja": [6, 7], "Soja de 2ª": [7, 8], "Maíz": [5, 6], "Trigo": [3, 4], "Cebada": [3, 4] };
+let LLUVIA = {};      // campaña -> 12 meses { mm, medido, parcial } o null
+let LLUVIA_MEDIA = []; // promedio de cada mes
+let lluviaEstado = "cargando";
+
+const inicioCampana = (c) => Number(c.slice(0, 4));
+
+async function lluviaEstimada() {
+  const hasta = new Date(Date.now() - 864e5).toISOString().slice(0, 10);
+  const desde = inicioCampana(CAMPANAS[0]) + "-07-01";
+  const clave = ["lluvia", CONFIG.latitud, CONFIG.longitud, desde].join("|");
+  let guardada = null;
+  try { guardada = JSON.parse(localStorage.getItem(clave)); } catch { /* sin almacenamiento */ }
+  if (guardada?.hasta === hasta) return guardada;
+  try {
+    const r = await fetch(`https://archive-api.open-meteo.com/v1/archive?latitude=${CONFIG.latitud}&longitude=${CONFIG.longitud}&start_date=${desde}&end_date=${hasta}&daily=precipitation_sum&timezone=America%2FArgentina%2FBuenos_Aires`);
+    if (!r.ok) throw new Error(r.status);
+    const { time, precipitation_sum: mm } = (await r.json()).daily;
+    const meses = {};
+    let ultimo = "";
+    time.forEach((d, i) => { if (mm[i] == null) return; const m = d.slice(0, 7); meses[m] = (meses[m] || 0) + mm[i]; ultimo = d; });
+    const nueva = { hasta, ultimo, meses };
+    try { localStorage.setItem(clave, JSON.stringify(nueva)); } catch { /* sin almacenamiento */ }
+    return nueva;
+  } catch { return guardada; }
+}
+
+async function cargarLluvia() {
+  const [est, csv] = await Promise.all([lluviaEstimada(), CONFIG.lluviasCsvUrl ? leer(CONFIG.lluviasCsvUrl, /^\s*"?Campa/i) : null]);
+  const medidas = {};
+  if (csv) for (const f of Papa.parse(csv.trim(), { skipEmptyLines: true }).data.slice(1)) medidas[String(f[0]).trim()] = f.slice(1, 13).map(num);
+  LLUVIA = {};
+  for (const c of CAMPANAS) {
+    LLUVIA[c] = MESES.map((_, i) => {
+      const med = medidas[c]?.[i];
+      if (med != null) return { mm: med, medido: true, parcial: false };
+      const anio = inicioCampana(c) + (i > 5 ? 1 : 0), mes = ((i + 6) % 12) + 1;
+      const k = `${anio}-${String(mes).padStart(2, "0")}`;
+      if (est?.meses[k] == null) return null;
+      const fin = `${k}-${new Date(anio, mes, 0).getDate()}`;
+      return { mm: est.meses[k], medido: false, parcial: est.ultimo < fin };
+    });
+  }
+  LLUVIA_MEDIA = MESES.map((_, i) => {
+    const v = CAMPANAS.map((c) => LLUVIA[c][i]).filter((m) => m && !m.parcial).map((m) => m.mm);
+    return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null;
+  });
+  lluviaEstado = LLUVIA_MEDIA.some((v) => v != null) ? "lista" : "sin datos";
+  if (["campo", "rindes", "clima"].includes(E.tab)) render();
+}
+
+// Suma los meses completos y los compara con el promedio de esos mismos meses
+function resumenLluvia(c, indices = MESES.map((_, i) => i)) {
+  const ok = indices.filter((i) => LLUVIA[c]?.[i] && !LLUVIA[c][i].parcial);
+  if (!ok.length) return null;
+  const mm = ok.reduce((a, i) => a + LLUVIA[c][i].mm, 0), media = ok.reduce((a, i) => a + LLUVIA_MEDIA[i], 0);
+  return { mm, d: media ? mm / media - 1 : 0, completa: ok.length === indices.length, ultimo: ok.at(-1) };
+}
+
+function lluviaCampana(c) {
+  if (lluviaEstado !== "lista") return lluviaEstado === "cargando" ? `<h3>Lluvia</h3><p class="nota">Cargando lluvias</p>` : "";
+  const r = resumenLluvia(c);
+  if (!r) return "";
+  const max = Math.max(...CAMPANAS.flatMap((x) => LLUVIA[x].map((m) => m?.mm || 0)), 1);
+  const dif = Math.round(r.d * 100);
+  const texto = dif === 0 ? "igual que el promedio" : `<span class="d ${signo(r.d)}">${Math.abs(dif)} % ${dif > 0 ? "más" : "menos"}</span> que el promedio`;
+  return `<h3>Lluvia</h3><p><b>${fmt(r.mm)} mm</b>${r.completa ? "" : ` hasta ${MES_LARGO[r.ultimo]}`}, ${texto}${r.completa ? "" : " para esos meses"}.</p>` +
+    `<ol class="lluvia-mini">${MESES.map((m, i) => {
+      const x = LLUVIA[c][i];
+      return `<li class="${x?.parcial ? "parcial" : ""}"><span>${x ? fmt(x.mm) : ""}</span><i style="height:${x ? Math.max(1, (x.mm / max) * 64) : 0}px"></i><b>${m}</b></li>`;
+    }).join("")}</ol>`;
+}
+
+function pintarLluviaTabla() {
+  const caja = $("#lluvia-tabla");
+  if (lluviaEstado !== "lista") {
+    caja.innerHTML = `<p class="aviso">${lluviaEstado === "cargando" ? "Cargando lluvias" : "No se pudo leer la lluvia. Revisá la conexión y tocá Actualizar."}</p>`;
+    return;
+  }
+  const celda = (x) => {
+    if (!x) return "<td></td>";
+    const t = Math.min(1, x.mm / 220);
+    return `<td class="${x.medido ? "medido" : ""}${x.parcial ? " parcial" : ""}" style="background:${mezcla([244, 248, 251], [22, 78, 138], t)};color:${t > 0.6 ? "#fff" : "#17201b"}">${fmt(x.mm)}</td>`;
+  };
+  const filas = [...CAMPANAS].reverse().map((c) => ({ c, r: resumenLluvia(c) })).filter((f) => f.r);
+  const completas = filas.filter((f) => f.r.completa).map((f) => f.r.mm);
+  caja.innerHTML = `<table class="lluvia"><thead><tr><th><span class="solo-lector">Campaña</span></th>${MESES.map((m) => `<th>${m}</th>`).join("")}<th>Total</th><th class="dif">Diferencia</th></tr></thead><tbody>` +
+    filas.map(({ c, r }) => `<tr><th>${corta(c)}</th>${LLUVIA[c].map(celda).join("")}<td class="total">${fmt(r.mm)}</td><td class="dif d ${signo(r.d)}">${pct(r.d)}</td></tr>`).join("") +
+    `<tr class="promedio"><th>Media</th>${LLUVIA_MEDIA.map((v) => `<td>${fmt(v)}</td>`).join("")}<td class="total">${completas.length ? fmt(completas.reduce((a, b) => a + b, 0) / completas.length) : ""}</td><td class="dif"></td></tr></tbody></table>` +
+    `<p class="nota">Lluvia estimada para un punto entre Azul y Tandil, no medida en el campo: puede diferir bastante en un mes puntual. Los valores <b class="ej">subrayados</b> son los cargados en la planilla y reemplazan a la estimación. El mes en curso va atenuado y no entra en el total ni en la diferencia. Fuente: <a href="https://open-meteo.com/">Open-Meteo</a>, CC BY 4.0.</p>`;
+}
+
+function pintarLluviaRinde(base, rs) {
+  const caja = $("#lluvia-rinde");
+  caja.innerHTML = "";
+  // Las sojas de 1ª y 2ª tienen meses críticos distintos: no se mezclan
+  const clase = rs.length && rs.every((r) => r.clase === "Soja de 2ª") ? "Soja de 2ª" : base;
+  const meses = CRITICOS[clase];
+  if (!meses || lluviaEstado !== "lista") return;
+  const suyas = rs.filter((r) => r.clase === clase);
+  const pts = CAMPANAS.map((c) => ({ c, v: wavg(suyas.filter((r) => r.campana === c)), r: resumenLluvia(c, meses) }))
+    .filter((p) => p.v != null && p.r?.completa).map((p) => ({ c: p.c, v: p.v, mm: p.r.mm }));
+  if (pts.length < 6) return;
+  const orden = [...pts].sort((a, b) => a.mm - b.mm), k = Math.floor(pts.length / 2);
+  const media = (l) => l.reduce((a, p) => a + p.v, 0) / l.length;
+  const secas = media(orden.slice(0, k)), humedas = media(orden.slice(-k));
+  const nombre = clase === "Soja" ? "soja de 1ª" : clase.toLowerCase();
+  const ms = MES_LARGO[meses[0]] + " y " + MES_LARGO[meses[1]];
+  caja.innerHTML = `<h2>Cuánto pesó la lluvia de ${ms}</h2>` +
+    `<p class="nota">Son los meses en que el agua más define el rinde de ${esc(nombre)}. Cada punto es una campaña.</p>` +
+    `<p class="frase">En las ${k} campañas más lluviosas en esos meses rindió <b>${fmt(humedas)}</b> kg/ha en promedio. En las ${k} más secas, <b>${fmt(secas)}</b>.</p><div class="puntos" id="dispersion"></div>` +
+    `<p class="nota">La lluvia es una estimación y son ${pts.length} campañas: sirve para orientarse, no prueba que la diferencia sea solo por el agua.</p>`;
+  const cj = $("#dispersion"), W = Math.min(cj.clientWidth, 860), H = 320, L = 52, R = 24, T = 14, B = 44;
+  const mx = Math.ceil(Math.max(...pts.map((p) => p.mm)) / 50) * 50;
+  const paso = [250, 500, 1000, 2000].find((p) => Math.max(...pts.map((q) => q.v)) / p <= 6) || 2500;
+  const my = Math.ceil(Math.max(...pts.map((p) => p.v)) / paso) * paso;
+  const m0 = Math.floor(Math.min(...pts.map((p) => p.mm)) / 50) * 50, y0 = Math.floor((Math.min(...pts.map((p) => p.v)) - paso * 0.2) / paso) * paso;
+  const x = (v) => L + 14 + ((W - L - R - 14) * (v - m0)) / (mx - m0), y = (v) => T + (H - T - B) * (1 - (v - y0) / (my - y0));
+  let s = "";
+  for (let v = y0; v <= my; v += paso) s += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" class="guia"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${fmt(v)}</text>`;
+  for (let v = m0; v <= mx; v += mx - m0 > 300 ? 100 : 50) s += `<text x="${x(v)}" y="${H - 24}" text-anchor="middle">${v}</text>`;
+  s += `<text x="${(L + W - R) / 2}" y="${H - 5}" text-anchor="middle">mm en ${ms}</text>`;
+  // La etiqueta va donde no pise a otra
+  const puestas = [];
+  for (const p of [...pts].sort((a, b) => b.v - a.v)) {
+    const px = x(p.mm), py = y(p.v);
+    const [ex, ey] = [[0, -11], [0, 20], [26, 4], [-26, 4]].map(([a, b]) => [px + a, py + b])
+      .find(([a, b]) => a > L + 14 && a < W - 14 && !puestas.some(([u, w]) => Math.abs(u - a) < 38 && Math.abs(w - b) < 14) && !pts.some((q) => q !== p && Math.abs(x(q.mm) - a) < 24 && Math.abs(y(q.v) - b + 4) < 11)) || [];
+    if (ex != null) puestas.push([ex, ey]);
+    s += `<circle cx="${px}" cy="${py}" r="6" fill="${estiloCultivo(base)[0]}"><title>${p.c}: ${fmt(p.mm)} mm, ${fmt(p.v)} kg/ha</title></circle>` + (ex != null ? `<text x="${ex}" y="${ey}" text-anchor="middle" class="et">${corta(p.c)}</text>` : "");
+  }
+  cj.innerHTML = `<svg width="${W}" height="${H}" role="img" aria-label="Rinde según la lluvia de ${ms}">${s}</svg>`;
 }
 
 // ---------- campo: mapa de rotación ----------
@@ -260,6 +399,7 @@ function pintarRindes() {
     (camp.length > 1 ? `<p>La mejor campaña fue ${mejor.c}, con ${fmt(mejor.v)}. La más floja, ${peor.c}, con ${fmt(peor.v)}.</p>` : "");
   puntosRs = rs;
   pintarPuntos();
+  pintarLluviaRinde(b, rs);
   pintarRanking(rs);
 }
 
@@ -368,6 +508,7 @@ function pintarRotacion() {
 // ---------- clima ----------
 
 function pintarClima() {
+  pintarLluviaTabla();
   const cs = CAMPANAS.filter((c) => DATA.some((r) => r.campana === c && r.ev.length));
   const n = (e, c) => DATA.filter((r) => r.campana === c && r.ev.includes(e)).length;
   const max = Math.max(1, ...EVENTOS.flatMap((e) => cs.map((c) => n(e, c))));
@@ -519,11 +660,11 @@ function validarEstado() {
 }
 const cambiar = (x) => { Object.assign(E, x); render(); };
 
-async function leer(url) {
+async function leer(url, encabezado = /^\s*"?Lote/i) {
   try {
     const r = await fetch(url + (url.includes("?") ? "&" : "?") + "t=" + Date.now(), { cache: "no-store" });
     const t = r.ok ? await r.text() : "";
-    return /^\s*"?Lote/i.test(t.replace(/^\ufeff/, "")) ? t.replace(/^\ufeff/, "") : null;
+    return encabezado.test(t.replace(/^\ufeff/, "")) ? t.replace(/^\ufeff/, "") : null;
   } catch { return null; }
 }
 async function cargar() {
@@ -542,6 +683,7 @@ async function cargar() {
   $("#origen").textContent = vivo ? `Planilla leída ${hora}` : "Sin conexión con la planilla: copia guardada";
   document.body.classList.add("listo");
   render();
+  cargarLluvia();
 }
 
 function iniciar() {

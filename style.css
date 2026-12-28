@@ -170,6 +170,28 @@ section > h2:not(:first-child), #antecesor h2:not(:first-child), .dos { margin-t
 .pastura-lotes button { padding: 8px 12px; background: var(--panel); font-size: 15px; }
 .pastura-lotes button:hover { background: #1d5240; color: #fff; }
 
+/* ---------- lluvia ---------- */
+
+.lluvia-mini { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; align-items: end; margin-top: 10px; }
+.lluvia-mini li { display: grid; justify-items: stretch; text-align: center; font-size: 12px; font-stretch: 80%; }
+.lluvia-mini i { background: #2f74b5; margin: 2px 0 4px; }
+.lluvia-mini b { font-weight: 500; color: var(--tinta-2); }
+.lluvia-mini .parcial { opacity: .45; }
+.lluvia { width: 100%; margin-top: 14px; border-collapse: separate; border-spacing: 2px; table-layout: fixed; }
+.lluvia th { font-size: 14px; padding: 5px 0; text-align: center; font-weight: 500; }
+.lluvia tr > th:first-child { text-align: left; width: 78px; color: var(--tinta); font-weight: 650; }
+.lluvia thead tr > th:first-child { color: var(--tinta-2); font-weight: 500; }
+.lluvia td { height: 30px; text-align: center; font-size: 15px; }
+.lluvia .total { font-weight: 750; }
+.lluvia .dif { width: 84px; text-align: right; }
+.lluvia .medido, .nota .ej { font-weight: 750; text-decoration: underline; text-underline-offset: 3px; }
+.lluvia .parcial { opacity: .5; }
+.lluvia .promedio td, .lluvia .promedio th { border-top: 1px solid var(--tinta); font-weight: 650; }
+.nota a { color: inherit; }
+.frase { margin-top: 12px; font-size: 18px; }
+.puntos .et { fill: var(--tinta); font-weight: 600; }
+#lluvia-rinde:not(:empty) { margin-top: 52px; }
+
 /* ---------- tablas ---------- */
 
 .desliza { overflow-x: auto; margin-top: 14px; }
@@ -273,6 +295,12 @@ th.num { text-align: right; }
   .ranking-cab { grid-template-columns: 40px minmax(60px, 1fr) 52px; gap: 8px; padding: 0; }
   .eventos th { font-size: 13px; }
   .eventos tbody th { font-size: 14px; }
+  .lluvia { border-spacing: 1px; }
+  .lluvia th { font-size: 11px; font-stretch: 80%; }
+  .lluvia td { font-size: 12px; font-stretch: 70%; height: 32px; }
+  .lluvia tr > th:first-child { width: 40px; font-size: 12px; overflow: hidden; text-overflow: clip; }
+  .lluvia .dif { display: none; }
+  .frase { font-size: 17px; }
   .lote { padding: 7px 12px; }
   #p-tabla th:nth-child(5), #p-tabla td:nth-child(5) { display: none; }
   #p-tabla th, #p-tabla td { padding-right: 10px; }

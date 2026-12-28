@@ -9,7 +9,7 @@ Se publica como sitio estático con GitHub Pages. No tiene servidor, base de dat
 - **Campo:** la lectura de una campaña (hectáreas y rinde de cada cultivo contra su promedio histórico, lotes que repiten cultivo y eventos) junto al mapa de rotación: cada fila es un lote, cada columna una campaña y cada color un cultivo. El botón **Rindes** pinta el mismo mapa según cuánto rindió cada cosecha.
 - **Rindes:** todas las cosechas de un cultivo campaña por campaña y los lotes ordenados según cuánto rinden frente al promedio del campo.
 - **Rotación:** rinde según el cultivo anterior, después de pastura y después de avena pastoreada.
-- **Clima:** granizo, seca, ramularia, helada y viento por campaña, y cuánto rinde quitó cada uno.
+- **Clima:** lluvia mes a mes de cada campaña, granizo, seca, ramularia, helada y viento por campaña, y cuánto rinde quitó cada uno.
 - **Planilla:** todos los registros, con buscador, filtros y descarga para Excel.
 
 Al tocar un lote en cualquier parte se abre su **ficha**: cómo rinde cada cultivo frente al campo y su historia completa.
@@ -46,6 +46,12 @@ Reglas que la app supone:
 - **Campo natural** y **Sin cultivo** tampoco cuentan como cultivo.
 - Una avena pastoreada se carga sin rendimiento, con el nombre que indica que fue pastoreada.
 - La planilla usa coma como separador decimal. Un punto se interpreta como separador de miles.
+
+### Lluvias
+
+La lluvia mensual se estima con [Open-Meteo](https://open-meteo.com/) (CC BY 4.0) para el punto definido en `config.js`, y se actualiza sola cada día. Los milímetros cargados en la pestaña **Lluvias** de la planilla (una fila por campaña, una columna por mes, de julio a junio) reemplazan a la estimación de ese mes. Esa pestaña también tiene que estar publicada en la web.
+
+La API gratuita de Open-Meteo es para uso no comercial.
 
 ## Cómo se calculan las cifras
 
