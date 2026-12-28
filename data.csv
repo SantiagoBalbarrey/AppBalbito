@@ -150,7 +150,7 @@ Lote,Campaña,Cultivo,Rendimiento (kg/ha),Hectáreas (ha),Eventos
 4b,2017-2018,Girasol,2500,36
 4b,2018-2019,Cebada,4200,36
 4b,2018-2019,,,36,Granizo
-4b,2019-2020,AvV,,36
+4b,2019-2020,"Avena (con barbecho)",,36
 4b,2019-2020,Soja (sobre avena de pastoreo),2810,36
 4b,2020-2021,Maíz,9300,36
 4b,2021-2022,Vicia (cosecha),450,36
@@ -834,7 +834,7 @@ Lote,Campaña,Cultivo,Rendimiento (kg/ha),Hectáreas (ha),Eventos
 22,2016-2017,Avena (con barbecho),,92
 22,2016-2017,Soja (sobre avena de pastoreo),2940,92
 22,2017-2018,Avena (cosecha directa),4000,92
-22,2017-2018,Pas,,92
+22,2017-2018,Pastura,,92
 22,2018-2019,Pastura,,92
 22,2019-2020,Pastura,,92
 22,2020-2021,Pastura,,92
