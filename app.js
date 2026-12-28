@@ -613,11 +613,13 @@ function mostrarFicha(lote, camp) {
   const el = $("#ficha");
   const rs = DATA.filter((r) => r.lote === lote && r.campana === camp);
   if (!rs.length) { el.hidden = true; el.innerHTML = ""; return; }
-  const v = wavg(rs);
+  // Un solo cultivo: su rendimiento. Doble cultivo: cada uno por separado, sin promediar entre ellos
+  const doble = rs.length > 1;
+  const v = doble ? null : wavg(rs);
   el.innerHTML =
     `<div class="ficha-cab"><div><span class="ficha-titulo">Lote ${esc(lote)} · ${esc(camp)}</span>` +
-    `<strong>${v == null ? "Sin rendimiento" : fmt(v) + " kg/ha"}</strong>` +
-    `<span class="ficha-titulo">${rs.length > 1 ? "Promedio de " + rs.length + " cultivos en la misma celda" : "Un cultivo en esta celda"}</span></div>` +
+    `<strong>${doble ? "Doble cultivo" : (v == null ? "Sin rendimiento" : fmt(v) + " kg/ha")}</strong>` +
+    `<span class="ficha-titulo">${doble ? "Se cosechó un cultivo y se sembró otro en la misma campaña. Cada uno se muestra aparte." : "Un cultivo en esta campaña"}</span></div>` +
     `<button type="button" class="secundario" data-ver-lote="${esc(lote)}">Ver todo el lote</button></div>` +
     "<ul>" + rs.map((r) =>
       `<li><span>${esc(r.cultivo)}</span><span class="num">${r.rend == null ? "sin cosecha" : fmt(r.rend) + " kg/ha"}</span>` +
