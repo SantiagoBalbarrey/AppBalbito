@@ -151,7 +151,8 @@ function filtrar(conCultivo = true) {
 function kpis(rs) {
   $("#k-lotes").textContent = fmt(new Set(rs.map((r) => r.lote)).size);
   $("#k-ha").textContent = fmt(hectareas(rs), 1);
-  $("#k-rend").textContent = fmt(wavg(rs));
+  const prom = wavg(rs);
+  $("#k-rend").textContent = prom == null ? "Sin datos" : fmt(prom);
   $("#k-ev").textContent = fmt(rs.reduce((a, r) => a + r.ev.length, 0));
 }
 
