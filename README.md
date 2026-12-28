@@ -1,4 +1,4 @@
-# Las 2 N · Rotaciones y rendimientos
+# App de rotaciones y rendimientos
 
 Tablero web de seguimiento agronómico del campo **Las 2 N**. Muestra el historial de cultivos, rendimientos, superficies y eventos climáticos por lote y por campaña, con filtros y gráficos.
 
@@ -64,13 +64,3 @@ No requiere instalación ni compilación. Son archivos estáticos que se ejecuta
 - [Chart.js](https://www.chartjs.org/) 4.4.1 para los gráficos.
 - [PapaParse](https://www.papaparse.com/) 5.4.1 para leer el CSV.
 - Publicado con GitHub Pages.
-
-## Limitaciones conocidas
-
-- Los sectores del lote 19 y el registro del lote 7aa (campaña 2026-2027) están pendientes de confirmar con el responsable del campo.
-- La planilla está publicada en la web: cualquiera con el enlace puede ver los datos.
-- Los cambios en la planilla pueden tardar unos minutos en verse en el tablero.
-
-## Licencia
-
-Uso privado del campo Las 2 N.
