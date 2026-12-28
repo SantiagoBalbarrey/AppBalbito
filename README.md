@@ -1,69 +1,76 @@
-# Las 2 N · Tablero de rotaciones y rendimientos
+# Las 2 N · Rotaciones y rendimientos
 
-Tablero web que lee la pestaña **Tabla** de la planilla de Las 2 N y muestra rendimientos por lote, campaña y cultivo, además de eventos e impacto en el rendimiento.
+Tablero web de seguimiento agronómico del campo **Las 2 N**. Muestra el historial de cultivos, rendimientos, superficies y eventos climáticos por lote y por campaña, con filtros y gráficos.
 
-## Archivos
+Los datos viven en una planilla de Google Sheets. La app los lee directamente de esa planilla, así que cada cambio que se carga en la planilla aparece en el tablero sin tocar el código.
 
-| Archivo | Para qué sirve |
+## Qué muestra
+
+- **Indicadores generales:** cantidad de lotes, hectáreas, rendimiento promedio y eventos registrados, según los filtros activos.
+- **Rendimiento por campaña:** evolución del rendimiento promedio de los cultivos principales a lo largo de las campañas.
+- **Rendimiento por lote:** comparación entre lotes para el cultivo y la campaña seleccionados.
+- **Eventos climáticos:** cantidad de eventos por tipo (granizo, seca, ramularia, helada y viento) y su relación con el rendimiento.
+- **Mapa de calor:** rendimiento de cada lote a lo largo de las campañas, para un cultivo elegido.
+- **Impacto de eventos:** rendimiento promedio con y sin cada evento, por cultivo.
+- **Tabla por cultivo:** resumen de registros, hectáreas y rendimiento promedio de cada cultivo.
+- **Detalle de registros:** tabla completa con búsqueda libre.
+
+## Filtros
+
+- **Campaña:** una campaña o todas.
+- **Cultivo:** agrupado por cultivo principal (Soja, Maíz, Avena, Cebada, Trigo, Vicia, Ryegrass, Sorgo forrajero, Girasol, Remolacha forrajera, Pastura, etc.).
+- **Tipo de cultivo:** aparece cuando el cultivo principal tiene variedades (por ejemplo, Avena con barbecho, Avena cosecha directa, Avena voleada sobre maíz). Permite ver una variedad dentro del cultivo principal.
+- **Lote:** un lote o todos.
+
+El botón **Limpiar filtros** vuelve todo a su estado inicial.
+
+## Fuente de datos
+
+La app lee la pestaña **Tabla** de la planilla de Google Sheets del campo, publicada como CSV. Cada fila es un registro con las siguientes columnas:
+
+| Columna | Contenido |
 |---|---|
-| `index.html` | Estructura de la página |
-| `style.css` | Diseño |
-| `app.js` | Lectura de datos, cálculos y gráficos |
-| `config.js` | Enlace de la planilla publicada (lo completás vos) |
-| `data.csv` | Copia de respaldo de los datos, por si el enlace no responde |
-| `README.md` | Estas instrucciones |
+| Lote | Número o código del lote (por ejemplo `1a`, `19`, `7aa`) |
+| Campaña | Período en formato `AAAA-AAAA` |
+| Cultivo | Nombre del cultivo o variedad |
+| Rendimiento (kg/ha) | Rendimiento de la campaña. Vacío cuando no corresponde (por ejemplo, pasturas) |
+| Hectáreas (ha) | Superficie del lote en esa campaña |
+| Eventos | Eventos climáticos de la campaña, separados por coma |
 
-## Paso 1: publicar la pestaña "Tabla" de la planilla
+Si la planilla no está disponible, la app usa una copia local (`data.csv`) con la última versión exportada.
 
-1. Abrí la planilla en Google Sheets.
-2. Menú **Archivo > Compartir > Publicar en la web**.
-3. En el primer desplegable elegí la pestaña **Tabla** (no "Documento completo").
-4. En el segundo desplegable elegí **Valores separados por comas (.csv)**.
-5. Hacé clic en **Publicar** y confirmá.
-6. Copiá el enlace que aparece.
+## Criterios de cálculo
 
-Cada vez que cambies la planilla, el tablero toma los cambios al recargar la página o al tocar **Actualizar**.
+- **Hectáreas:** se cuenta una vez cada combinación de lote, campaña y superficie. Cuando un lote tiene subsectores con superficies distintas en la misma campaña, se suman.
+- **Rendimiento promedio:** promedio ponderado por hectárea, usando solo los registros con rendimiento cargado.
+- **Eventos:** se cuenta cada evento registrado en la fila correspondiente.
 
-## Paso 2: pegar el enlace en `config.js`
+## Estructura del proyecto
 
-Abrí `config.js` y reemplazá `PEGAR_ENLACE_CSV_AQUI` por el enlace copiado, entre comillas. Debería quedar algo así:
-
-```js
-sheetCsvUrl: "https://docs.google.com/spreadsheets/d/e/XXXX/pub?gid=1419479729&single=true&output=csv",
+```
+index.html   Estructura de la página
+style.css    Estilos
+app.js       Lectura de datos, cálculos, filtros y gráficos
+config.js    Enlace a la planilla y título del tablero
+data.csv     Copia local de respaldo
+README.md    Este documento
 ```
 
-## Paso 3: subir los archivos a GitHub
+No requiere instalación ni compilación. Son archivos estáticos que se ejecutan en el navegador.
 
-1. Entrá a github.com y creá un repositorio nuevo, por ejemplo `las2n-tablero`. Puede ser público.
-2. En la página del repositorio, hacé clic en **Add file > Upload files**.
-3. Arrastrá los seis archivos: `index.html`, `style.css`, `app.js`, `config.js`, `data.csv` y `README.md`.
-4. Hacé clic en **Commit changes**.
+## Tecnologías
 
-## Paso 4: activar GitHub Pages
+- HTML, CSS y JavaScript sin frameworks.
+- [Chart.js](https://www.chartjs.org/) 4.4.1 para los gráficos.
+- [PapaParse](https://www.papaparse.com/) 5.4.1 para leer el CSV.
+- Publicado con GitHub Pages.
 
-1. En el repositorio, entrá a **Settings > Pages**.
-2. En **Build and deployment > Source**, elegí **Deploy from a branch**.
-3. En **Branch**, elegí `main` y la carpeta `/ (root)`. Confirmá con **Save**.
-4. Esperá uno o dos minutos y recargá la página. Va a aparecer la dirección del tablero, con este formato:
-   `https://TU-USUARIO.github.io/las2n-tablero/`
+## Limitaciones conocidas
 
-## Probarlo en tu computadora
+- Los sectores del lote 19 y el registro del lote 7aa (campaña 2026-2027) están pendientes de confirmar con el responsable del campo.
+- La planilla está publicada en la web: cualquiera con el enlace puede ver los datos.
+- Los cambios en la planilla pueden tardar unos minutos en verse en el tablero.
 
-Si abrís `index.html` con doble clic, el navegador puede bloquear la lectura de los datos. Para probarlo localmente:
+## Licencia
 
-1. Abrí una terminal en la carpeta del tablero.
-2. Ejecutá `python3 -m http.server 8000` (o `python -m http.server 8000` en Windows).
-3. Abrí en el navegador `http://localhost:8000`.
-
-## Cómo leer el tablero
-
-- **Filtros** arriba: campaña, cultivo y lote. Se aplican a todo el tablero, salvo el mapa de calor, que tiene su propio selector de cultivo.
-- **Rendimiento promedio** se calcula ponderado por hectárea: los lotes más grandes pesan más.
-- **Hectáreas** suma cada lote por campaña una sola vez. Si un lote tiene dos subsectores con superficies distintas en la misma campaña, ambos cuentan.
-- **Impacto de eventos** compara, por cultivo, el promedio de los registros con evento contra los que no tuvieron evento. Es un promedio simple por registro y no tiene en cuenta el lote ni la campaña, así que es una pista, no una conclusión.
-- **Pastura** y otros usos sin cosecha aparecen en el detalle, pero no tienen rendimiento.
-
-## Si algo no carga
-
-- **"Copia local (data.csv)" aparece arriba:** el enlace de `config.js` no respondió. Revisá que la planilla siga publicada con la pestaña Tabla y el formato CSV.
-- **"No se pudieron cargar los datos":** falta `data.csv` o la página se abrió sin servidor (ver "Probarlo en tu computadora").
+Uso privado del campo Las 2 N.
