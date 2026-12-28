@@ -49,7 +49,7 @@ Reglas que la app supone:
 
 ### Lluvias
 
-La lluvia mensual se estima con [Open-Meteo](https://open-meteo.com/) (CC BY 4.0) para el punto definido en `config.js`, y se actualiza sola cada día. Los milímetros cargados en la pestaña **Lluvias** de la planilla (una fila por campaña, una columna por mes, de julio a junio) reemplazan a la estimación de ese mes. Esa pestaña también tiene que estar publicada en la web.
+La lluvia mensual se estima con [Open-Meteo](https://open-meteo.com/) (CC BY 4.0) para el punto definido en `config.js`, y se actualiza sola cada día. En la planilla, cada lluvia se anota en la pestaña **Lluvia diaria** (fecha y milímetros). La pestaña **Lluvias** las suma sola por mes y por campaña, de julio a junio, y es la que lee la app: cada mes con datos reemplaza a la estimación. La pestaña **Lluvias** tiene que estar publicada en la web.
 
 La API gratuita de Open-Meteo es para uso no comercial.
 

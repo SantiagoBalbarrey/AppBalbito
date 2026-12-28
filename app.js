@@ -208,10 +208,11 @@ async function cargarLluvia() {
   LLUVIA = {};
   for (const c of CAMPANAS) {
     LLUVIA[c] = MESES.map((_, i) => {
-      const med = medidas[c]?.[i];
-      if (med != null) return { mm: med, medido: true, parcial: false };
       const anio = inicioCampana(c) + (i > 5 ? 1 : 0), mes = ((i + 6) % 12) + 1;
       const k = `${anio}-${String(mes).padStart(2, "0")}`;
+      const med = medidas[c]?.[i];
+      // El mes en curso todavía puede sumar lluvias: no se compara como si estuviera completo
+      if (med != null) return { mm: med, medido: true, parcial: new Date() < new Date(anio, mes, 1) };
       if (est?.meses[k] == null) return null;
       const fin = `${k}-${new Date(anio, mes, 0).getDate()}`;
       return { mm: est.meses[k], medido: false, parcial: est.ultimo < fin };
