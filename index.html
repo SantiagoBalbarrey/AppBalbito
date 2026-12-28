@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=7">
   <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="config.js"></script>
@@ -42,13 +42,15 @@
 
     <div class="contenido">
       <main>
+        <div id="activos" class="activos" aria-live="polite"></div>
+
         <!-- RESUMEN -->
         <section class="panel" data-panel="resumen" role="tabpanel">
           <p class="guia">El campo en cifras, con los filtros de la izquierda. Las hectáreas suman cada sector de un lote una vez por campaña.</p>
           <div class="cifras">
             <div><strong id="k-lotes">–</strong><span>lotes</span></div>
             <div><strong id="k-ha">–</strong><span>hectáreas</span></div>
-            <div class="principal"><strong id="k-rend">–</strong><span>kg/ha promedio</span><small>ponderado por hectárea</small></div>
+            <div class="principal"><strong id="k-rend">–</strong><span>kg/ha promedio</span><small>ponderado por hectárea</small><em id="k-delta" class="delta"></em></div>
             <div><strong id="k-ev">–</strong><span>eventos registrados</span></div>
           </div>
 
@@ -61,15 +63,16 @@
               <label class="inline">Cultivo <select id="hm-cultivo"></select></label>
             </header>
             <div id="heatmap" class="heatmap-wrap"></div>
+            <div id="ficha" class="ficha" aria-live="polite" hidden></div>
           </article>
 
           <div class="dos">
             <article class="bloque">
-              <header class="cabecera"><div><h2>Rendimiento por campaña</h2><p class="nota">Promedio ponderado por hectárea, kg/ha.</p></div></header>
+              <header class="cabecera"><div><h2>Rendimiento por campaña</h2><p class="nota">Promedio ponderado por hectárea. Tocá un punto para filtrar esa campaña.</p></div></header>
               <div class="grafico"><canvas id="c-campana"></canvas></div>
             </article>
             <article class="bloque">
-              <header class="cabecera"><div><h2>Ranking de lotes</h2><p class="nota">Con el cultivo elegido en Filtrar.</p></div></header>
+              <header class="cabecera"><div><h2>Ranking de lotes</h2><p class="nota">Rendimiento por lote del cultivo elegido. Tocá una barra para filtrar ese lote.</p></div></header>
               <div class="grafico alto"><canvas id="c-lotes"></canvas></div>
             </article>
           </div>
@@ -171,6 +174,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=6"></script>
+  <script src="app.js?v=7"></script>
 </body>
 </html>

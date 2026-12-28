@@ -159,12 +159,44 @@ function filtrar(conCultivo = true) {
 
 // ---------- KPIs ----------
 
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// Cuenta desde el valor anterior hasta el nuevo: el tablero responde a cada filtro
+function animar(el, valor, d = 0) {
+  const previo = el.dataset.v ? Number(el.dataset.v) : NaN;
+  if (valor == null || !Number.isFinite(valor)) { el.textContent = "–"; el.dataset.v = ""; return; }
+  el.dataset.v = valor;
+  if (reduceMotion || !Number.isFinite(previo)) { el.textContent = fmt(valor, d); return; }
+  const t0 = performance.now();
+  const paso = (t) => {
+    const p = Math.min(1, (t - t0) / 450);
+    const e = 1 - Math.pow(1 - p, 3);
+    el.textContent = fmt(previo + (valor - previo) * e, d);
+    if (p < 1) requestAnimationFrame(paso);
+  };
+  requestAnimationFrame(paso);
+}
+
 function kpis(rs) {
-  $("#k-lotes").textContent = fmt(new Set(rs.map((r) => r.lote)).size);
-  $("#k-ha").textContent = fmt(hectareas(rs), 1);
+  animar($("#k-lotes"), new Set(rs.map((r) => r.lote)).size);
+  animar($("#k-ha"), hectareas(rs), 1);
   const prom = wavg(rs);
-  $("#k-rend").textContent = prom == null ? "Sin datos" : fmt(prom);
-  $("#k-ev").textContent = fmt(rs.reduce((a, r) => a + r.ev.length, 0));
+  const kr = $("#k-rend");
+  if (prom == null) { kr.textContent = "Sin datos"; kr.dataset.v = ""; } else animar(kr, prom);
+  animar($("#k-ev"), rs.reduce((a, r) => a + r.ev.length, 0));
+  deltaRend(prom);
+}
+
+// Cuánto se aleja el rendimiento filtrado del promedio histórico del cultivo elegido
+function deltaRend(prom) {
+  const el = $("#k-delta");
+  const b = $("#f-cultivo").value;
+  if (prom == null || b === "Todos") { el.textContent = ""; el.className = "delta"; return; }
+  const ref = wavg(DATA.filter((r) => r.base === b && r.rend != null));
+  if (ref == null) { el.textContent = ""; return; }
+  const d = (prom / ref - 1) * 100;
+  el.textContent = `${d >= 0 ? "+" : ""}${fmt(d, 1)} % frente al promedio histórico de ${b}`;
+  el.className = "delta " + (d >= 0 ? "pos" : "neg");
 }
 
 // ---------- gráficos ----------
@@ -195,12 +227,23 @@ function graficoCampanas(rs) {
     spanGaps: true,
   }));
 
+  const actual = $("#f-campana").value;
   dibujar("c-campana", {
     type: "line",
     data: { labels: campanas, datasets },
     options: {
       maintainAspectRatio: false,
-      plugins: { legend: { position: "bottom" } },
+      interaction: { mode: "index", intersect: false },
+      onHover: (e, els) => { e.native.target.style.cursor = els.length ? "pointer" : "default"; },
+      onClick: (e, els) => {
+        if (!els.length) return;
+        const c = campanas[els[0].index];
+        setFiltro("#f-campana", actual === c ? "Todas" : c);
+      },
+      plugins: {
+        legend: { position: "bottom" },
+        tooltip: { callbacks: { label: (ctx) => ctx.parsed.y == null ? null : `${ctx.dataset.label}: ${fmt(ctx.parsed.y)} kg/ha` } },
+      },
       scales: { y: { title: { display: true, text: "kg/ha" }, beginAtZero: true } },
     },
   });
@@ -211,10 +254,11 @@ function graficoLotes(rs) {
   const grupos = {};
   for (const r of rs) if (r.base === base && r.rend != null) (grupos[r.lote] ||= []).push(r);
   const filas = Object.entries(grupos)
-    .map(([lote, arr]) => ({ lote, v: wavg(arr) }))
+    .map(([lote, arr]) => ({ lote, v: wavg(arr), ha: hectareas(arr), n: arr.filter((r) => r.rend != null).length }))
     .filter((x) => x.v != null)
     .sort((a, b) => b.v - a.v);
 
+  const sel = $("#f-lote").value;
   dibujar("c-lotes", {
     type: "bar",
     data: {
@@ -222,15 +266,32 @@ function graficoLotes(rs) {
       datasets: [{
         label: `Rendimiento de ${base} (kg/ha)`,
         data: filas.map((f) => Math.round(f.v)),
-        backgroundColor: filas.map((f) => (f.lote === $("#f-lote").value ? "#c8962e" : "#24513a")),
-        borderRadius: 2,
-        barThickness: 12,
+        backgroundColor: filas.map((f) => (f.lote === sel ? "#c8962e" : "#7fa389")),
+        borderRadius: 3,
+        barPercentage: 0.78,
+        categoryPercentage: 0.86,
       }],
     },
     options: {
       indexAxis: "y",
       maintainAspectRatio: false,
-      plugins: { legend: { display: false } },
+      onHover: (e, els) => { e.native.target.style.cursor = els.length ? "pointer" : "default"; },
+      onClick: (e, els) => {
+        if (!els.length) return;
+        const f = filas[els[0].index];
+        setFiltro("#f-lote", f.lote === sel ? "Todos" : f.lote);
+      },
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: (ctx) => {
+              const f = filas[ctx.dataIndex];
+              return [`${fmt(f.v)} kg/ha`, `${fmt(f.ha, 1)} ha · ${f.n} registros`];
+            },
+          },
+        },
+      },
       scales: {
         x: { beginAtZero: true, grid: { color: "#e4e8df" }, title: { display: true, text: "kg/ha" } },
         y: { grid: { display: false }, ticks: { font: { size: 12 }, autoSkip: false } },
@@ -287,10 +348,10 @@ function mapaCalor() {
 
   const cab = "<tr><th class='lote'>Lote</th>" + campanas.map((x) => `<th>${esc(x)}</th>`).join("") + "</tr>";
   const cuerpo = lotes.map((lote) =>
-    "<tr><td class='lote'>" + esc(lote) + "</td>" +
+    "<tr><td class='lote'><button type='button' class='enlace' data-lote='" + esc(lote) + "'>" + esc(lote) + "</button></td>" +
     campanas.map((camp) => {
       const v = celdas[lote + "|" + camp];
-      return `<td style="${color(v)}" title="${esc(lote)} · ${esc(camp)}">${v == null ? "" : fmt(v)}</td>`;
+      return `<td style="${color(v)}"><button type="button" class="celda-btn" data-lote="${esc(lote)}" data-camp="${esc(camp)}" aria-label="Lote ${esc(lote)}, ${esc(camp)}: ${v == null ? "sin rendimiento" : fmt(v) + " kg/ha"}">${v == null ? "" : fmt(v)}</button></td>`;
     }).join("") + "</tr>"
   ).join("");
 
@@ -526,8 +587,49 @@ function pasturaYPastoreo() {
     : "<p class='nota'>Sin avenas pastoreadas registradas.</p>";
 }
 
+// Cambia un filtro desde un gráfico, una tabla o un chip
+function setFiltro(sel, valor) {
+  $(sel).value = valor;
+  if (sel === "#f-cultivo") poblarTipos();
+  render();
+}
+
+// Chips con los filtros activos: cada uno se puede quitar con un toque
+function pintarActivos() {
+  const items = [];
+  if ($("#f-campana").value !== "Todas") items.push(["#f-campana", "Campaña " + $("#f-campana").value, "Todas"]);
+  if ($("#f-cultivo").value !== "Todos") items.push(["#f-cultivo", $("#f-cultivo").value, "Todos"]);
+  if (!$("#lbl-tipo").hidden && $("#f-tipo").value !== "Todos") items.push(["#f-tipo", $("#f-tipo").value, "Todos"]);
+  if ($("#f-lote").value !== "Todos") items.push(["#f-lote", "Lote " + $("#f-lote").value, "Todos"]);
+  $("#activos").innerHTML = items.length
+    ? items.map(([sel, texto, def]) =>
+        `<button type="button" class="chip" data-reset="${sel}" data-default="${def}" aria-label="Quitar filtro ${esc(texto)}">${esc(texto)} <span aria-hidden="true">×</span></button>`
+      ).join("") + `<button type="button" class="enlace" data-reset-all>Quitar todos</button>`
+    : `<p class="nota">Sin filtros: se ven todos los registros. Tocá una barra, un punto o una celda del mapa para filtrar.</p>`;
+}
+
+// Ficha de una celda del mapa: los registros de ese lote en esa campaña
+function mostrarFicha(lote, camp) {
+  const el = $("#ficha");
+  const rs = DATA.filter((r) => r.lote === lote && r.campana === camp);
+  if (!rs.length) { el.hidden = true; el.innerHTML = ""; return; }
+  const v = wavg(rs);
+  el.innerHTML =
+    `<div class="ficha-cab"><div><span class="ficha-titulo">Lote ${esc(lote)} · ${esc(camp)}</span>` +
+    `<strong>${v == null ? "Sin rendimiento" : fmt(v) + " kg/ha"}</strong></div>` +
+    `<button type="button" class="secundario" data-ver-lote="${esc(lote)}">Ver todo el lote</button></div>` +
+    "<ul>" + rs.map((r) =>
+      `<li><span>${esc(r.cultivo)}</span><span class="num">${r.rend == null ? "sin cosecha" : fmt(r.rend) + " kg/ha"}</span>` +
+      `<span class="num">${r.ha == null ? "" : fmt(r.ha, 1) + " ha"}</span>` +
+      (r.ev.length ? `<em>${esc(r.ev.join(", "))}</em>` : "") + "</li>"
+    ).join("") + "</ul>";
+  el.hidden = false;
+}
+
 function render() {
   const rs = filtrar(true);
+  pintarActivos();
+  $("#ficha").hidden = true;
   pasturaYPastoreo();
   poblarAnalisis();
   analisis();
@@ -594,6 +696,22 @@ function iniciar() {
   $("#f-cultivo").addEventListener("change", () => { poblarTipos(); render(); });
   for (const id of ["#f-campana", "#f-tipo", "#f-lote"]) $(id).addEventListener("change", render);
   $("#hm-cultivo").addEventListener("change", mapaCalor);
+  $("#heatmap").addEventListener("click", (e) => {
+    const celda = e.target.closest("button.celda-btn");
+    if (celda) { mostrarFicha(celda.dataset.lote, celda.dataset.camp); return; }
+    const lote = e.target.closest("button[data-lote]");
+    if (lote) setFiltro("#f-lote", lote.dataset.lote);
+  });
+  $("#ficha").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-ver-lote]");
+    if (b) setFiltro("#f-lote", b.dataset.verLote);
+  });
+  $("#activos").addEventListener("click", (e) => {
+    const todos = e.target.closest("[data-reset-all]");
+    if (todos) { $("#limpiar").click(); return; }
+    const chip = e.target.closest("[data-reset]");
+    if (chip) setFiltro(chip.dataset.reset, chip.dataset.default);
+  });
   $("#an-lote").addEventListener("change", analisis);
   $("#an-cultivo").addEventListener("change", analisis);
   $("#buscar").addEventListener("input", () => tablaDetalle(filtrar(true)));
