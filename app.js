@@ -350,7 +350,7 @@ function pintarMapa() {
       }).join("") + "</div>").join("") + "</div>";
   $("#mapa-nota").innerHTML = rinde
     ? (E.cultivo
-      ? `<span class="escala"></span>Rinde de ${esc(E.cultivo.toLowerCase())} <span class="solo-pc">en kg/ha</span>. Naranja: por debajo de su promedio histórico. Azul: por encima.${E.cultivo === "Soja" ? " La soja de 2ª se compara solo con otras de 2ª." : ""} <span class="solo-cel">Tocá una celda para ver el número.</span> Tocá ${esc(E.cultivo)} otra vez para volver a ver todos.`
+      ? `<span class="escala"></span>Rinde de ${esc(E.cultivo.toLowerCase())}<span class="solo-pc"> en kg/ha</span>. Naranja: por debajo de su promedio histórico. Azul: por encima.${E.cultivo === "Soja" ? " La soja de 2ª se compara solo con otras de 2ª." : ""} <span class="solo-cel">Tocá una celda para ver el número.</span> Tocá ${esc(E.cultivo)} otra vez para volver a ver todos.`
       : `<span class="escala"></span>Cuánto rindió cada cosecha frente al promedio histórico de ese cultivo. <span class="solo-pc">El número es el %: +20 es un 20 % más.</span> <span class="solo-cel">Naranja: por debajo. Azul: por encima. Tocá una celda para ver el número.</span> La línea de abajo indica el cultivo. <span class="solo-pc">Tocá un cultivo para ver sus kg/ha.</span>`)
     : `Cada fila es un lote y cada columna una campaña. Una celda partida tuvo más de un cultivo en la campaña. Tocá una celda para abrir el lote.`;
   resaltar();
