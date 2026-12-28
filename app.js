@@ -1,0 +1,366 @@
+// Tablero Las 2 N: lee la pestaña "Tabla" publicada desde Google Sheets (o la copia local data.csv).
+
+const $ = (sel) => document.querySelector(sel);
+const coll = new Intl.Collator("es", { numeric: true, sensitivity: "base" });
+const PALETA = ["#2f5d3a", "#c9a227", "#8a5a2b", "#3b7ea1", "#b84a3a", "#6b4e9b", "#5f9e6e", "#d98c3f"];
+const EVENTOS = ["Granizo", "Seca", "Ramularia", "Helada", "Viento"];
+const charts = {};
+let DATA = [];
+
+// ---------- utilidades ----------
+
+const fmt = (n, d = 0) =>
+  n == null || !Number.isFinite(n)
+    ? "–"
+    : n.toLocaleString("es-AR", { minimumFractionDigits: d, maximumFractionDigits: d });
+
+const esc = (s) =>
+  String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+// Acepta "22,5" (coma decimal) y "22.5" (punto decimal)
+function num(s) {
+  if (s == null) return null;
+  let t = String(s).trim();
+  if (!t) return null;
+  if (t.includes(",")) t = t.replace(/\./g, "").replace(",", ".");
+  const n = Number(t);
+  return Number.isFinite(n) ? n : null;
+}
+
+// Cultivo principal a partir del texto de la planilla
+function cultivoBase(c) {
+  if (!c) return "Sin cultivo";
+  if (/^soja/i.test(c)) return "Soja";
+  if (/^maíz/i.test(c)) return "Maíz";
+  if (/^avena/i.test(c)) return "Avena";
+  if (/^vicia/i.test(c)) return "Vicia";
+  if (/^trigo/i.test(c)) return "Trigo";
+  if (/^cebada/i.test(c)) return "Cebada";
+  if (/^sorgo/i.test(c)) return "Sorgo forrajero";
+  if (/^girasol/i.test(c)) return "Girasol";
+  if (/^ryegrass/i.test(c)) return "Ryegrass";
+  if (/^remolacha/i.test(c)) return "Remolacha forrajera";
+  return c.split(" (")[0];
+}
+
+// ---------- datos ----------
+
+function parsear(texto) {
+  const filas = Papa.parse(texto.trim(), { skipEmptyLines: true }).data;
+  return filas
+    .slice(1) // encabezado
+    .filter((f) => f[0] && String(f[0]).trim())
+    .map((f) => {
+      const cultivo = (f[2] || "").trim();
+      return {
+        lote: String(f[0]).trim(),
+        campana: (f[1] || "").trim(),
+        cultivo,
+        base: cultivoBase(cultivo),
+        rend: num(f[3]),
+        ha: num(f[4]),
+        ev: (f[5] || "").split(",").map((s) => s.trim()).filter(Boolean),
+      };
+    });
+}
+
+// Promedio ponderado por hectárea (solo filas con rendimiento)
+function wavg(rs) {
+  let s = 0, h = 0;
+  for (const r of rs) if (r.rend != null && r.ha != null) { s += r.rend * r.ha; h += r.ha; }
+  return h ? s / h : null;
+}
+
+// Hectáreas únicas por lote y campaña (cada cultivo repite la superficie del lote)
+function hectareas(rs) {
+  const vistos = new Set();
+  let t = 0;
+  for (const r of rs) {
+    const k = r.lote + "|" + r.campana + "|" + r.ha;
+    if (r.ha != null && !vistos.has(k)) { vistos.add(k); t += r.ha; }
+  }
+  return t;
+}
+
+// ---------- filtros ----------
+
+function valoresUnicos(campo) {
+  return [...new Set(DATA.map((r) => r[campo]))].filter(Boolean);
+}
+
+function poblarFiltros() {
+  const cam = valoresUnicos("campana").sort();
+  const bases = valoresUnicos("base").sort(coll.compare);
+  const lotes = valoresUnicos("lote").sort(coll.compare);
+
+  const opts = (el, lista, todos, previo) => {
+    el.innerHTML = [`<option value="${todos}">${todos === "Todas" ? "Todas" : "Todos"}</option>`]
+      .concat(lista.map((v) => `<option value="${esc(v)}">${esc(v)}</option>`))
+      .join("");
+    if (previo && [...el.options].some((o) => o.value === previo)) el.value = previo;
+  };
+  opts($("#f-campana"), cam, "Todas", $("#f-campana").value);
+  opts($("#f-cultivo"), bases, "Todos", $("#f-cultivo").value);
+  opts($("#f-lote"), lotes, "Todos", $("#f-lote").value);
+
+  // Cultivo del mapa de calor: sin opción "Todos", con Soja por defecto
+  const hm = $("#hm-cultivo");
+  const previoHm = hm.value;
+  hm.innerHTML = bases.map((v) => `<option value="${esc(v)}">${esc(v)}</option>`).join("");
+  hm.value = previoHm && bases.includes(previoHm) ? previoHm : (bases.includes("Soja") ? "Soja" : bases[0]);
+}
+
+function filtrar(conCultivo = true) {
+  const c = $("#f-campana").value;
+  const b = $("#f-cultivo").value;
+  const l = $("#f-lote").value;
+  return DATA.filter(
+    (r) =>
+      (c === "Todas" || r.campana === c) &&
+      (!conCultivo || b === "Todos" || r.base === b) &&
+      (l === "Todos" || r.lote === l)
+  );
+}
+
+// ---------- KPIs ----------
+
+function kpis(rs) {
+  $("#k-lotes").textContent = fmt(new Set(rs.map((r) => r.lote)).size);
+  $("#k-ha").textContent = fmt(hectareas(rs), 1);
+  $("#k-rend").textContent = fmt(wavg(rs));
+  $("#k-ev").textContent = fmt(rs.reduce((a, r) => a + r.ev.length, 0));
+}
+
+// ---------- gráficos ----------
+
+function dibujar(id, config) {
+  if (charts[id]) charts[id].destroy();
+  charts[id] = new Chart($("#" + id), config);
+}
+
+function graficoCampanas(rs) {
+  const campanas = valoresUnicos("campana").sort();
+  const conRend = rs.filter((r) => r.rend != null);
+  const cuenta = {};
+  for (const r of conRend) cuenta[r.base] = (cuenta[r.base] || 0) + 1;
+  const bases = Object.keys(cuenta).sort((a, b) => cuenta[b] - cuenta[a]).slice(0, 6);
+
+  const datasets = bases.map((base, i) => ({
+    label: base,
+    data: campanas.map((c) => {
+      const v = wavg(conRend.filter((r) => r.campana === c && r.base === base));
+      return v == null ? null : Math.round(v);
+    }),
+    borderColor: PALETA[i % PALETA.length],
+    backgroundColor: PALETA[i % PALETA.length],
+    tension: 0.25,
+    spanGaps: true,
+  }));
+
+  dibujar("c-campana", {
+    type: "line",
+    data: { labels: campanas, datasets },
+    options: {
+      maintainAspectRatio: false,
+      plugins: { legend: { position: "bottom" } },
+      scales: { y: { title: { display: true, text: "kg/ha" }, beginAtZero: true } },
+    },
+  });
+}
+
+function graficoLotes(rs) {
+  const base = $("#f-cultivo").value === "Todos" ? "Soja" : $("#f-cultivo").value;
+  const grupos = {};
+  for (const r of rs) if (r.base === base && r.rend != null) (grupos[r.lote] ||= []).push(r);
+  const filas = Object.entries(grupos)
+    .map(([lote, arr]) => ({ lote, v: wavg(arr) }))
+    .filter((x) => x.v != null)
+    .sort((a, b) => b.v - a.v);
+
+  dibujar("c-lotes", {
+    type: "bar",
+    data: {
+      labels: filas.map((f) => "Lote " + f.lote),
+      datasets: [{ label: `Rendimiento de ${base} (kg/ha)`, data: filas.map((f) => Math.round(f.v)), backgroundColor: "#5f9e6e" }],
+    },
+    options: {
+      indexAxis: "y",
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: { x: { beginAtZero: true, title: { display: true, text: "kg/ha" } } },
+    },
+  });
+}
+
+function graficoEventos(rs) {
+  const campanas = [...new Set(rs.map((r) => r.campana))].sort();
+  const datasets = EVENTOS.map((ev, i) => ({
+    label: ev,
+    data: campanas.map((c) => rs.filter((r) => r.campana === c && r.ev.includes(ev)).length),
+    backgroundColor: PALETA[i % PALETA.length],
+  }));
+  dibujar("c-eventos", {
+    type: "bar",
+    data: { labels: campanas, datasets },
+    options: {
+      maintainAspectRatio: false,
+      plugins: { legend: { position: "bottom" } },
+      scales: { x: { stacked: true }, y: { stacked: true, beginAtZero: true, title: { display: true, text: "Registros" } } },
+    },
+  });
+}
+
+// ---------- mapa de calor ----------
+
+function mapaCalor() {
+  const cultivo = $("#hm-cultivo").value;
+  const c = $("#f-campana").value;
+  const l = $("#f-lote").value;
+  const base = DATA.filter((r) => r.base === cultivo && (l === "Todos" || r.lote === l) && (c === "Todas" || r.campana === c));
+  const lotes = [...new Set(base.map((r) => r.lote))].sort(coll.compare);
+  const campanas = (c === "Todas" ? valoresUnicos("campana") : [c]).sort();
+
+  const celdas = {};
+  let min = Infinity, max = -Infinity;
+  for (const lote of lotes) for (const camp of campanas) {
+    const v = wavg(base.filter((r) => r.lote === lote && r.campana === camp));
+    celdas[lote + "|" + camp] = v;
+    if (v != null) { min = Math.min(min, v); max = Math.max(max, v); }
+  }
+
+  const color = (v) => {
+    if (v == null) return "";
+    const t = max > min ? (v - min) / (max - min) : 1;
+    const h = 0 + t * 120; // rojo (bajo) a verde (alto)
+    return `background:hsl(${h},55%,82%)`;
+  };
+
+  const cab = "<tr><th class='lote'>Lote</th>" + campanas.map((x) => `<th>${esc(x)}</th>`).join("") + "</tr>";
+  const cuerpo = lotes.map((lote) =>
+    "<tr><td class='lote'>" + esc(lote) + "</td>" +
+    campanas.map((camp) => {
+      const v = celdas[lote + "|" + camp];
+      return `<td style="${color(v)}" title="${esc(lote)} · ${esc(camp)}">${v == null ? "" : fmt(v)}</td>`;
+    }).join("") + "</tr>"
+  ).join("");
+
+  $("#heatmap").innerHTML = lotes.length
+    ? `<table class="heatmap"><thead>${cab}</thead><tbody>${cuerpo}</tbody></table>`
+    : "<p class='nota'>No hay datos de ese cultivo con los filtros actuales.</p>";
+}
+
+// ---------- tablas ----------
+
+function tablaImpacto() {
+  const rs = filtrar(false).filter((r) => r.rend != null);
+  const bases = [...new Set(rs.map((r) => r.base))].sort(coll.compare);
+  const filas = [];
+  for (const b of bases) {
+    const con = rs.filter((r) => r.base === b && r.ev.length > 0);
+    const sin = rs.filter((r) => r.base === b && r.ev.length === 0);
+    if (con.length < 5 || sin.length < 5) continue;
+    const pc = con.reduce((a, r) => a + r.rend, 0) / con.length;
+    const ps = sin.reduce((a, r) => a + r.rend, 0) / sin.length;
+    filas.push({ b, pc, ps, dif: (pc - ps) / ps * 100, n1: con.length, n2: sin.length });
+  }
+  $("#impacto").innerHTML = filas.length
+    ? `<table><thead><tr><th>Cultivo</th><th class="num">Con evento</th><th class="num">Sin evento</th><th class="num">Diferencia</th></tr></thead><tbody>` +
+      filas.map((f) => `<tr><td>${esc(f.b)}</td><td class="num">${fmt(f.pc)} <small>(${f.n1})</small></td><td class="num">${fmt(f.ps)} <small>(${f.n2})</small></td><td class="num ${f.dif >= 0 ? "pos" : "neg"}">${f.dif >= 0 ? "+" : ""}${fmt(f.dif, 1)} %</td></tr>`).join("") +
+      "</tbody></table>"
+    : "<p class='nota'>Sin cultivos con datos suficientes con los filtros actuales.</p>";
+}
+
+function tablaCultivo(rs) {
+  const grupos = {};
+  for (const r of rs) (grupos[r.base] ||= []).push(r);
+  const filas = Object.entries(grupos)
+    .map(([b, arr]) => ({ b, reg: arr.filter((r) => r.rend != null).length, v: wavg(arr), ha: hectareas(arr) }))
+    .filter((f) => f.reg > 0)
+    .sort((a, b) => (b.v ?? 0) - (a.v ?? 0));
+  $("#tabla-cultivo").innerHTML = filas.length
+    ? `<table><thead><tr><th>Cultivo</th><th class="num">Registros</th><th class="num">kg/ha</th><th class="num">Hectáreas</th></tr></thead><tbody>` +
+      filas.map((f) => `<tr><td>${esc(f.b)}</td><td class="num">${fmt(f.reg)}</td><td class="num">${fmt(f.v)}</td><td class="num">${fmt(f.ha, 1)}</td></tr>`).join("") +
+      "</tbody></table>"
+    : "<p class='nota'>Sin rendimientos con los filtros actuales.</p>";
+}
+
+function tablaDetalle(rs) {
+  const q = $("#buscar").value.trim().toLowerCase();
+  const visibles = q
+    ? rs.filter((r) => [r.lote, r.campana, r.cultivo, r.ev.join(" ")].join(" ").toLowerCase().includes(q))
+    : rs;
+  $("#detalle tbody").innerHTML = visibles.map((r) =>
+    `<tr><td>${esc(r.lote)}</td><td>${esc(r.campana)}</td><td>${esc(r.cultivo)}</td>` +
+    `<td class="num">${r.rend == null ? "" : fmt(r.rend)}</td><td class="num">${r.ha == null ? "" : fmt(r.ha, 1)}</td>` +
+    `<td>${esc(r.ev.join(", "))}</td></tr>`
+  ).join("");
+}
+
+// ---------- render ----------
+
+function render() {
+  const rs = filtrar(true);
+  kpis(rs);
+  graficoCampanas(filtrar(true));
+  graficoLotes(filtrar(true));
+  graficoEventos(filtrar(true));
+  mapaCalor();
+  tablaImpacto();
+  tablaCultivo(rs);
+  tablaDetalle(rs);
+}
+
+// ---------- carga ----------
+
+async function cargar() {
+  $("#origen").textContent = "Cargando datos…";
+  let texto = null;
+  let origen = "";
+
+  const url = CONFIG.sheetCsvUrl;
+  if (url && !url.startsWith("PEGAR")) {
+    try {
+      const r = await fetch(url + (url.includes("?") ? "&" : "?") + "t=" + Date.now(), { cache: "no-store" });
+      const t = r.ok ? await r.text() : "";
+      if (t && !t.trim().startsWith("<") && /^\s*"?Lote/i.test(t)) {
+        texto = t;
+        origen = "Google Sheet · en vivo";
+      }
+    } catch (e) { /* pasa al respaldo */ }
+  }
+
+  if (!texto) {
+    try {
+      const r = await fetch(CONFIG.fallbackCsv + "?t=" + Date.now(), { cache: "no-store" });
+      texto = await r.text();
+      origen = "Copia local (data.csv)";
+    } catch (e) {
+      $("#origen").textContent = "No se pudieron cargar los datos";
+      return;
+    }
+  }
+
+  DATA = parsear(texto);
+  poblarFiltros();
+  render();
+  $("#origen").textContent = `${origen} · ${new Date().toLocaleString("es-AR")}`;
+}
+
+// ---------- eventos ----------
+
+function iniciar() {
+  $("#titulo").textContent = CONFIG.titulo;
+  for (const id of ["#f-campana", "#f-cultivo", "#f-lote"]) $(id).addEventListener("change", render);
+  $("#hm-cultivo").addEventListener("change", mapaCalor);
+  $("#buscar").addEventListener("input", () => tablaDetalle(filtrar(true)));
+  $("#limpiar").addEventListener("click", () => {
+    $("#f-campana").value = "Todas";
+    $("#f-cultivo").value = "Todos";
+    $("#f-lote").value = "Todos";
+    render();
+  });
+  $("#recargar").addEventListener("click", cargar);
+  cargar();
+}
+
+document.addEventListener("DOMContentLoaded", iniciar);

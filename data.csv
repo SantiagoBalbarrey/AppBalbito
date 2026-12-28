@@ -1,0 +1,1007 @@
+Lote,Campaña,Cultivo,Rendimiento (kg/ha),Hectáreas (ha),Eventos
+1a,2011-2012,Soja,,"22,5"
+1a,2012-2013,Cebada,5200,"22,5",Ramularia
+1a,2012-2013,Soja 2° (sobre cebada o avena de cosecha),1500,"22,5"
+1a,2013-2014,Soja,1930,"22,5"
+1a,2014-2015,Cebada,5830,"22,5"
+1a,2014-2015,Soja 2° (sobre cebada o avena de cosecha),2140,"22,5"
+1a,2015-2016,Soja,3900,"22,5"
+1a,2016-2017,Cebada,6550,"22,5"
+1a,2016-2017,Soja 2° (sobre cebada o avena de cosecha),2030,"22,5"
+1a,2017-2018,Girasol,2500,"22,5"
+1a,2018-2019,Cebada,5400,"22,5"
+1a,2019-2020,Maíz,10050,"22,5"
+1a,2020-2021,Avena (voleada sobre maíz),,"22,5"
+1a,2020-2021,"Soja (sobre avena vicia voleada sobre maíz, pastoreada)",3430,"22,5"
+1a,2021-2022,Maíz,10290,"22,5"
+1a,2022-2023,Soja,2960,"22,5"
+1a,2023-2024,Cebada,5920,"22,5"
+1a,2023-2024,Soja 2° (sobre cebada o avena de cosecha),2530,"22,5"
+1a,2024-2025,Maíz,7760,"22,5"
+1a,2025-2026,Soja,2427,33
+1a,2026-2027,Cebada,,"22,5"
+1b,2011-2012,Soja,,22
+1b,2012-2013,Maíz,11180,22
+1b,2013-2014,Soja,2080,22
+1b,2014-2015,Cebada,5830,22
+1b,2014-2015,Soja 2° (sobre cebada o avena de cosecha),2140,22
+1b,2015-2016,Maíz,10000,22
+1b,2016-2017,Soja,3050,22
+1b,2017-2018,Cebada,5500,22
+1b,2017-2018,Soja 2° (sobre cebada o avena de cosecha),0,22
+1b,2018-2019,Maíz,8300,22
+1b,2018-2019,,,22,Granizo
+1b,2019-2020,Soja,2990,22
+1b,2020-2021,Trigo,5500,22
+1b,2021-2022,Maíz,10290,22
+1b,2022-2023,Avena + Vicia (voleada sobre maíz),,22
+1b,2022-2023,"Soja 2° (sobre avena vicia voleada sobre maíz, pastoreada)",2390,22
+1b,2023-2024,Cebada,5920,22
+1b,2023-2024,Soja 2° (sobre cebada o avena de cosecha),2530,22
+1b,2024-2025,Maíz,7760,22
+1b,2025-2026,Avena (cosecha directa),4550,10
+1b,2025-2026,Soja 2° (sobre cebada o avena de cosecha),2001,10
+1b,2026-2027,Cebada,,22
+2a,2011-2012,Soja,,51
+2a,2012-2013,Cebada,4550,51,Ramularia
+2a,2012-2013,Soja 2° (sobre cebada o avena de cosecha),1520,51
+2a,2013-2014,Soja,1950,51
+2a,2014-2015,Cebada,5860,51
+2a,2014-2015,Soja 2° (sobre cebada o avena de cosecha),1890,51
+2a,2015-2016,Soja,3580,51
+2a,2016-2017,Cebada,6500,51
+2a,2017-2018,Papa,,51
+2a,2018-2019,Maíz,8120,51
+2a,2018-2019,,,51,Granizo
+2a,2019-2020,Avena (voleada sobre maíz),,51
+2a,2019-2020,Soja (sobre avena de pastoreo),3140,51
+2a,2020-2021,Trigo,5600,51
+2a,2021-2022,Ryegrass (con barbecho),,51
+2a,2021-2022,Soja (sobre ryegrass de pastoreo),3350,51
+2a,2022-2023,Vicia,,51
+2a,2022-2023,Maíz (con vicia de servicio),9200,51
+2a,2023-2024,Avena + Vicia (voleada sobre maíz),,51
+2a,2023-2024,"Soja (sobre avena vicia voleada sobre maíz, pastoreada)",3270,51
+2a,2024-2025,Trigo,5896,51
+2a,2025-2026,Avena + Vicia (con barbecho),,51
+2a,2025-2026,Soja (sobre avena vicia de pastoreo),2946,51
+2a,2026-2027,Cebada,,51
+2b,2011-2012,Soja,,54
+2b,2012-2013,Maíz,9170,54
+2b,2013-2014,Soja,2720,54
+2b,2014-2015,Cebada,5860,54
+2b,2014-2015,Soja 2° (sobre cebada o avena de cosecha),1890,54
+2b,2015-2016,Maíz,10120,54
+2b,2016-2017,Soja,3340,54
+2b,2017-2018,Girasol,2500,54
+2b,2018-2019,Cebada,5600,54
+2b,2018-2019,Soja 2° (sobre cebada o avena de cosecha),2100,54
+2b,2019-2020,Soja,3140,54
+2b,2020-2021,Trigo,5600,54
+2b,2021-2022,Ryegrass (con barbecho),,54
+2b,2021-2022,Soja (sobre ryegrass de pastoreo),3350,54
+2b,2022-2023,Vicia,,54
+2b,2022-2023,Maíz (con vicia de servicio),9200,54
+2b,2023-2024,Avena + Vicia (voleada sobre maíz),,54
+2b,2023-2024,"Soja (sobre avena vicia voleada sobre maíz, pastoreada)",3270,54
+2b,2024-2025,Trigo,5896,54
+2b,2025-2026,Avena + Vicia (con barbecho),,54
+2b,2025-2026,Soja (sobre avena vicia de pastoreo),3060,54
+2b,2026-2027,Cebada,,54
+3a,2011-2012,Maíz,,28
+3a,2012-2013,Soja,2820,28
+3a,2013-2014,Cebada,6530,28
+3a,2013-2014,Soja 2° (sobre cebada o avena de cosecha),1440,28
+3a,2014-2015,Soja,3030,28
+3a,2015-2016,Maíz,10230,28
+3a,2016-2017,Soja,3140,28
+3a,2017-2018,Cebada,4470,28
+3a,2017-2018,Soja 2° (sobre cebada o avena de cosecha),0,28
+3a,2018-2019,Maíz,7850,28
+3a,2018-2019,,,28,Granizo
+3a,2019-2020,Avena (con barbecho),,28
+3a,2019-2020,Soja (sobre avena de pastoreo),2910,28
+3a,2020-2021,Trigo,5500,28
+3a,2021-2022,Ryegrass (con barbecho),,28
+3a,2021-2022,Soja (sobre ryegrass de pastoreo),3100,28
+3a,2022-2023,Vicia,,28
+3a,2022-2023,Maíz (con vicia de servicio),8000,28
+3a,2023-2024,Avena + Vicia (voleada sobre maíz),,28
+3a,2023-2024,"Soja (sobre avena vicia voleada sobre maíz, pastoreada)",3220,28
+3a,2024-2025,Trigo,5513,28
+3a,2025-2026,Avena + Vicia (con barbecho),,28
+3a,2025-2026,Maíz (sobre avena vicia de pastoreo),,28
+3a,2026-2027,Avena + Vicia (voleada sobre maíz),,28
+3a,2026-2027,"Soja (sobre avena vicia voleada sobre maíz, pastoreada)",,28
+4a,2011-2012,Cebada,,71
+4a,2011-2012,Soja 2° (sobre cebada o avena de cosecha),,71
+4a,2012-2013,Soja,2000,71
+4a,2013-2014,Alpiste,1900,71
+4a,2014-2015,Soja,2570,71
+4a,2015-2016,Cebada,5750,71
+4a,2016-2017,Avena (con barbecho),,71
+4a,2016-2017,Soja (sobre avena de pastoreo),3250,71
+4a,2017-2018,Papa,,71
+4a,2018-2019,Trigo,4800,71
+4a,2018-2019,,,71,Granizo
+4a,2019-2020,Avena (con barbecho),,71
+4a,2019-2020,Soja (sobre avena de pastoreo),2810,71
+4a,2020-2021,Cebada,4200,71
+4a,2020-2021,,,71,Granizo
+4a,2021-2022,Avena + Vicia (con barbecho),,71
+4a,2021-2022,Soja (sobre avena vicia de pastoreo),3500,71
+4a,2022-2023,Cebada,3990,71
+4a,2022-2023,,,71,Helada
+4a,2023-2024,Avena + Vicia (con barbecho),,71
+4a,2023-2024,Maíz (sobre avena vicia de pastoreo),9650,71
+4a,2024-2025,Avena + Vicia (voleada sobre maíz),,71
+4a,2024-2025,"Soja (sobre avena vicia voleada sobre maíz, pastoreada)",3669,71
+4a,2025-2026,Maíz,,71
+4a,2026-2027,Avena + Vicia (voleada sobre maíz),,71
+4a,2026-2027,"Soja (sobre avena vicia voleada sobre maíz, pastoreada)",,71
+4b,2011-2012,Soja,,36
+4b,2012-2013,Maíz,9950,36
+4b,2013-2014,Soja,2780,36
+4b,2014-2015,Cebada,5820,36
+4b,2014-2015,Soja 2° (sobre cebada o avena de cosecha),1860,36
+4b,2015-2016,Soja,4380,36
+4b,2016-2017,Cebada,6650,36
+4b,2016-2017,Soja 2° (sobre cebada o avena de cosecha),1950,36
+4b,2017-2018,Girasol,2500,36
+4b,2018-2019,Cebada,4200,36
+4b,2018-2019,,,36,Granizo
+4b,2019-2020,AvV,,36
+4b,2019-2020,Soja (sobre avena de pastoreo),2810,36
+4b,2020-2021,Maíz,9300,36
+4b,2021-2022,Vicia (cosecha),450,36
+4b,2021-2022,Soja 2° (sobre cebada o avena de cosecha),1560,36
+4b,2022-2023,Cebada,3990,36
+4b,2022-2023,,,36,Helada
+4b,2023-2024,Avena + Vicia (con barbecho),,36
+4b,2023-2024,Soja (sobre avena vicia de pastoreo),3990,36
+4b,2024-2025,Trigo,5553,36
+4b,2025-2026,Avena + Vicia (con barbecho),,36
+4b,2025-2026,Maíz (sobre avena vicia de pastoreo),,36
+4b,2026-2027,Avena + Vicia (voleada sobre maíz),,36
+4b,2026-2027,"Soja (sobre avena vicia voleada sobre maíz, pastoreada)",,36
+5a,2011-2012,Soja,,40
+5a,2012-2013,Cebada,5180,40,Ramularia
+5a,2012-2013,Soja 2° (sobre cebada o avena de cosecha),1550,40
+5a,2013-2014,Soja,2520,40
+5a,2014-2015,Cebada,5520,40
+5a,2015-2016,Avena (con barbecho),,40
+5a,2015-2016,Soja (sobre avena de pastoreo),4140,40
+5a,2016-2017,Cebada,6500,40
+5a,2016-2017,Soja 2° (sobre cebada o avena de cosecha),1950,40
+5a,2017-2018,Maíz,5500,40,Seca
+5a,2018-2019,Soja,3950,40
+5a,2019-2020,Trigo,6100,40
+5a,2020-2021,Avena + Vicia (con barbecho),,40
+5a,2020-2021,Soja (sobre avena vicia de pastoreo),2700,40
+5a,2021-2022,Trigo,4100,40
+5a,2022-2023,Avena + Vicia (con barbecho),,40
+5a,2022-2023,Soja (sobre avena vicia de pastoreo),2840,40
+5a,2023-2024,Avena (cosecha directa),2900,40
+5a,2023-2024,Soja 2° (sobre cebada o avena de cosecha),2300,40
+5a,2024-2025,Avena (cosecha directa),2490,40
+5a,2024-2025,Soja 2° (sobre cebada o avena de cosecha),2505,40
+5a,2025-2026,Trigo,5670,40
+5a,2026-2027,Avena + Vicia (con barbecho),,40
+5a,2026-2027,Soja (sobre avena vicia de pastoreo),,40
+5b,2011-2012,Maíz,,50
+5b,2012-2013,Soja,2670,50
+5b,2013-2014,Papa,,50
+5b,2014-2015,Maíz,11870,50
+5b,2015-2016,Soja,3770,50
+5b,2016-2017,Cebada,6850,50
+5b,2016-2017,Soja 2° (sobre cebada o avena de cosecha),2230,50
+5b,2017-2018,Maíz,6800,50,Seca
+5b,2018-2019,Papa,,50
+5b,2019-2020,Trigo,6100,50
+5b,2020-2021,Avena + Vicia (con barbecho),,50
+5b,2020-2021,Maíz (sobre avena vicia de pastoreo),12300,50
+5b,2021-2022,Trigo,4100,50
+5b,2022-2023,Avena + Vicia (con barbecho),,50
+5b,2022-2023,Soja (sobre avena vicia de pastoreo),2840,50
+5b,2023-2024,Maíz,11350,50
+5b,2024-2025,Avena + Vicia (voleada sobre maíz),,50
+5b,2024-2025,"Soja (sobre avena vicia voleada sobre maíz, pastoreada)",3453,50
+5b,2025-2026,Trigo,5560,50
+5b,2026-2027,Avena + Vicia (con barbecho),,50
+5b,2026-2027,Soja (sobre avena vicia de pastoreo),,50
+5c,2011-2012,Maíz,,13
+5c,2012-2013,Soja,3330,13
+5c,2013-2014,Papa,,13
+5c,2014-2015,Maíz,12120,13
+5c,2015-2016,Soja,3710,13
+5c,2016-2017,Maíz,12300,13
+5c,2017-2018,Maíz,6900,13,Seca
+5c,2018-2019,Avena (con barbecho),,13
+5c,2018-2019,Soja (sobre avena de pastoreo),3150,13
+5c,2019-2020,Maíz,9400,13
+5c,2020-2021,Avena (voleada sobre maíz),,13
+5c,2020-2021,"Soja (sobre avena vicia voleada sobre maíz, pastoreada)",3680,13
+5c,2021-2022,Avena + Vicia (con barbecho),,13
+5c,2021-2022,Maíz (sobre avena vicia de pastoreo),10100,13
+5c,2022-2023,Avena + Vicia (voleada sobre maíz),,13
+5c,2022-2023,"Soja (sobre avena vicia voleada sobre maíz, pastoreada)",2710,13
+5c,2023-2024,Cebada,5300,13
+5c,2023-2024,,,13,Viento
+5c,2024-2025,Avena + Vicia (con barbecho),,13
+5c,2024-2025,Maíz (sobre avena vicia de pastoreo),7844,13
+5c,2025-2026,Avena + Vicia (voleada sobre maíz),,13
+5c,2025-2026,"Soja (sobre avena vicia voleada sobre maíz, pastoreada)",3591,13
+5c,2026-2027,Trigo,,13
+6a,2011-2012,Trigo,,20
+6a,2012-2013,Soja,2190,20
+6a,2013-2014,Trigo,4130,20
+6a,2013-2014,Soja 2° (sobre cebada o avena de cosecha),1420,20
+6a,2014-2015,Soja,3100,20
+6a,2015-2016,Cebada,5950,20
+6a,2015-2016,Soja 2° (sobre cebada o avena de cosecha),1750,20
+6a,2016-2017,Trigo,4060,20
+6a,2017-2018,Avena (con barbecho),,20
+6a,2017-2018,Soja (sobre avena de pastoreo),2000,20,Seca
+6a,2018-2019,Soja,3550,20
+6a,2019-2020,Avena (cosecha directa),4600,20
+6a,2019-2020,Soja 2° (sobre cebada o avena de cosecha),1970,20
+6a,2020-2021,Soja,2734,20
+6a,2021-2022,Vicia (cosecha),600,20
+6a,2021-2022,Soja 2° (sobre cebada o avena de cosecha),1570,20
+6a,2022-2023,Avena + Vicia (con barbecho),,20
+6a,2022-2023,Soja (sobre avena vicia de pastoreo),2820,20
+6a,2023-2024,Cebada,5300,20
+6a,2024-2025,Avena + Vicia (con barbecho),,20
+6a,2024-2025,Maíz (sobre avena vicia de pastoreo),7477,20
+6a,2025-2026,Avena + Vicia (voleada sobre maíz),,20
+6a,2025-2026,"Soja (sobre avena vicia voleada sobre maíz, pastoreada)",3102,20
+6a,2026-2027,Trigo,,20
+6b,2011-2012,Maíz,,54
+6b,2012-2013,Soja,2910,54
+6b,2013-2014,Papa,,54
+6b,2014-2015,Maíz,11730,54
+6b,2015-2016,Soja,4150,54
+6b,2016-2017,Maíz,11500,54
+6b,2017-2018,Soja,2300,54,Seca
+6b,2018-2019,Cebada,3880,54
+6b,2018-2019,,,54,Granizo
+6b,2019-2020,Avena (con barbecho),,54
+6b,2019-2020,Maíz (sobre avena de pastoreo),9250,54
+6b,2020-2021,Avena (voleada sobre maíz),,54
+6b,2020-2021,"Soja (sobre avena vicia voleada sobre maíz, pastoreada)",3400,54
+6b,2021-2022,Maíz,9600,54
+6b,2022-2023,Avena + Vicia (voleada sobre maíz),,54
+6b,2022-2023,"Soja (sobre avena vicia voleada sobre maíz, pastoreada)",2820,54
+6b,2023-2024,Cebada,5300,54
+6b,2024-2025,Avena + Vicia (con barbecho),,54
+6b,2024-2025,Maíz (sobre avena vicia de pastoreo),7477,54
+6b,2025-2026,Avena + Vicia (voleada sobre maíz),,54
+6b,2025-2026,"Soja (sobre avena vicia voleada sobre maíz, pastoreada)",3102,54
+6b,2026-2027,Trigo,,54
+7a,2011-2012,Soja,,102
+7a,2012-2013,Cebada,4350,102,Ramularia
+7a,2012-2013,Soja 2° (sobre cebada o avena de cosecha),1500,102
+7a,2013-2014,Soja,2900,102
+7a,2014-2015,Cebada,5530,102
+7a,2015-2016,Avena (con barbecho),,102
+7a,2015-2016,Soja (sobre avena de pastoreo),3230,102
+7a,2016-2017,Cebada,6260,102
+7a,2017-2018,Avena (con barbecho),,102
+7a,2017-2018,Soja (sobre avena de pastoreo),1900,102,Seca
+7a,2018-2019,Cebada,5300,102
+7a,2019-2020,Avena (con barbecho),,102
+7a,2019-2020,Soja (sobre avena de pastoreo),3300,102
+7a,2020-2021,Cebada,5790,102
+7a,2021-2022,Avena + Vicia (con barbecho),,102
+7a,2021-2022,Soja (sobre avena vicia de pastoreo),3280,102
+7a,2022-2023,Trigo,3360,102
+7a,2022-2023,,,102,Helada
+7a,2023-2024,Avena + Vicia (con barbecho),,102
+7a,2023-2024,Soja (sobre avena vicia de pastoreo),3740,102
+7a,2024-2025,Cebada,4414,102
+7a,2025-2026,Avena + Vicia (con barbecho),,102
+7a,2025-2026,Soja (sobre avena vicia de pastoreo),2306,102
+7b,2011-2012,Soja,,38
+7b,2012-2013,Soja,2600,38
+7b,2013-2014,Cebada,7000,38
+7b,2013-2014,Soja 2° (sobre cebada o avena de cosecha),1500,38
+7b,2014-2015,Maíz,12100,38
+7b,2015-2016,Avena (con barbecho),,38
+7b,2015-2016,Soja (sobre avena de pastoreo),3230,38
+7b,2016-2017,Maíz,11700,38
+7b,2017-2018,Soja,2200,38,Seca
+7b,2018-2019,Trigo,6000,38
+7b,2019-2020,Avena (con barbecho),,38
+7b,2019-2020,Maíz (sobre avena de pastoreo),9400,38
+7b,2020-2021,Avena (voleada sobre maíz),,38
+7b,2020-2021,Maíz (sobre avena de pastoreo),9150,38
+7b,2021-2022,Avena + Vicia (voleada sobre maíz),,38
+7b,2021-2022,"Soja (sobre avena vicia voleada sobre maíz, pastoreada)",4200,38
+7b,2022-2023,Trigo,3360,38
+7b,2022-2023,,,38,Helada
+7b,2023-2024,Avena + Vicia (con barbecho),,38
+7b,2023-2024,Soja (sobre avena vicia de pastoreo),3950,38
+7b,2024-2025,Maíz,8150,38
+7b,2025-2026,Avena + Vicia (voleada sobre maíz),,38
+7b,2025-2026,"Soja (sobre avena vicia voleada sobre maíz, pastoreada)",2855,38
+7b,2026-2027,Trigo,,38
+8a,2011-2012,Soja,,44
+8a,2012-2013,Cebada,3020,44,Ramularia
+8a,2012-2013,Soja 2° (sobre cebada o avena de cosecha),1540,44
+8a,2013-2014,Soja,2710,44
+8a,2014-2015,Trigo,5120,44
+8a,2015-2016,Avena (con barbecho),,44
+8a,2015-2016,Soja 2° (sobre cebada o avena de cosecha),2300,44
+8a,2016-2017,Trigo,3800,44
+8a,2017-2018,Avena (con barbecho),,44
+8a,2017-2018,Soja (sobre avena de pastoreo),2000,44,Seca
+8a,2018-2019,Cebada,5000,44
+8a,2019-2020,Avena (con barbecho),,44
+8a,2019-2020,Soja (sobre avena de pastoreo),2800,44
+8a,2020-2021,Trigo,5000,44
+8a,2021-2022,Avena + Vicia (con barbecho),,44
+8a,2021-2022,Soja (sobre avena vicia de pastoreo),3820,44
+8a,2022-2023,Cebada,3850,44
+8a,2022-2023,,,44,Helada
+8a,2023-2024,Avena + Vicia (con barbecho),,44
+8a,2023-2024,Sorgo forrajero (sobre avena vicia pastoreada),,44
+8a,2024-2025,Pastura,,44
+8a,2025-2026,Pastura,,44
+8a,2026-2027,Pastura,,44
+8b,2011-2012,Cebada,,22
+8b,2012-2013,Avena (cosecha directa),3460,22
+8b,2012-2013,Soja 2° (sobre cebada o avena de cosecha),2520,22
+8b,2013-2014,Maíz,9400,22
+8b,2014-2015,Soja,3300,22
+8b,2015-2016,Avena (cosecha directa),4300,22
+8b,2015-2016,Soja 2° (sobre cebada o avena de cosecha),2400,22
+8b,2016-2017,Maíz,10900,22
+8b,2017-2018,Maíz,7000,22,Seca
+8b,2018-2019,Avena (con barbecho),,22
+8b,2018-2019,Soja 2° (sobre avena de pastoreo),2480,22
+8b,2019-2020,Maíz,9700,22
+8b,2020-2021,Avena (cosecha directa),2200,22
+8b,2020-2021,Vicia (cosecha),800,22
+8b,2021-2022,Avena + Vicia (con barbecho),,22
+8b,2021-2022,Maíz (sobre avena vicia de pastoreo),10200,22
+8b,2022-2023,Avena + Vicia (voleada sobre maíz),,22
+8b,2022-2023,"Soja (sobre avena vicia voleada sobre maíz, pastoreada)",3200,22
+8b,2023-2024,Cebada,6050,22
+8b,2023-2024,Soja 2° (sobre cebada o avena de cosecha),2310,22
+8b,2024-2025,Maíz,6552,22
+8b,2025-2026,Avena + Vicia (con barbecho),,22
+8b,2025-2026,Maíz (sobre avena vicia de pastoreo),7854,22
+8b,2026-2027,Avena + Vicia (con barbecho),,22
+8b,2026-2027,Soja (sobre avena vicia de pastoreo),,22
+9a,2011-2012,Soja,,82
+9a,2012-2013,Trigo,4600,82
+9a,2013-2014,Avena (con barbecho),,82
+9a,2013-2014,Soja (sobre avena de pastoreo),3130,82
+9a,2014-2015,Trigo,4160,82
+9a,2015-2016,Avena (cosecha directa),4300,82
+9a,2016-2017,Pastura,,82
+9a,2017-2018,Pastura,,82
+9a,2018-2019,Pastura,,82
+9a,2019-2020,Pastura,,82
+9a,2020-2021,Pastura,,82
+9a,2021-2022,Pastura,,82
+9a,2022-2023,Soja,3150,82
+9a,2023-2024,Trigo,6000,82
+9a,2024-2025,Avena + Vicia (con barbecho),,82
+9a,2024-2025,Soja (sobre avena vicia de pastoreo),2505,82
+9a,2025-2026,Cebada,6380,82
+9a,2026-2027,Avena + Vicia (con barbecho),,82
+9a,2026-2027,Soja (sobre avena vicia de pastoreo),,82
+9b,2011-2012,Maíz,,8
+9b,2012-2013,Soja,2500,8
+9b,2013-2014,Maíz,9350,8
+9b,2014-2015,Soja,3560,8
+9b,2015-2016,Avena (cosecha directa),4300,8
+9b,2016-2017,Pastura,,8
+9b,2017-2018,Pastura,,8
+9b,2018-2019,Pastura,,8
+9b,2019-2020,Pastura,,8
+9b,2020-2021,Pastura,,8
+9b,2021-2022,Pastura,,8
+9b,2022-2023,Soja,3150,8
+9b,2023-2024,Trigo,6000,8
+9b,2024-2025,Avena + Vicia (con barbecho),,8
+9b,2024-2025,Soja (sobre avena vicia de pastoreo),2505,8
+9b,2025-2026,Cebada,6380,8
+9b,2026-2027,Avena + Vicia (con barbecho),,8
+9b,2026-2027,Soja (sobre avena vicia de pastoreo),,8
+10,2011-2012,Soja,,58
+10,2012-2013,Trigo,5200,58
+10,2013-2014,Avena + Vicia (con barbecho),,58
+10,2013-2014,Soja (sobre avena vicia de pastoreo),3240,58
+10,2014-2015,Trigo,4200,58
+10,2015-2016,Pastura,,58
+10,2016-2017,Pastura,,58
+10,2017-2018,Pastura,,58
+10,2018-2019,Pastura,,58
+10,2019-2020,Soja,3000,58
+10,2020-2021,Avena + Vicia (con barbecho),,58
+10,2020-2021,Soja (sobre avena vicia de pastoreo),3360,58
+10,2021-2022,Cebada,4900,58
+10,2022-2023,Avena + Vicia (con barbecho),,58
+10,2022-2023,Soja 2° (sobre avena vicia de pastoreo),2400,58
+10,2023-2024,Alpiste,1600,58
+10,2024-2025,Vicia,,58
+10,2024-2025,Trigo (con vicia de servicio),4250,58
+10,2025-2026,Avena + Vicia (con barbecho),,58
+10,2025-2026,Sorgo forrajero (sobre avena vicia pastoreada),,58
+10,2026-2027,Avena + Vicia (con barbecho),,58
+10,2026-2027,Soja (sobre avena vicia de pastoreo),,58
+11a,2011-2012,Soja,,25
+11a,2012-2013,Maíz,9000,25
+11a,2013-2014,Soja,2600,25
+11a,2014-2015,Alpiste,1700,25
+11a,2015-2016,Pastura,,25
+11a,2016-2017,Pastura,,25
+11a,2017-2018,Pastura,,25
+11a,2018-2019,Pastura,,25
+11a,2019-2020,Pastura,,25
+11a,2020-2021,Pastura,,25
+11a,2021-2022,Pastura,,25
+11a,2022-2023,Pastura,,25
+11a,2023-2024,Pastura,,25
+11a,2023-2024,Sorgo forrajero (con barbecho),,25
+11a,2024-2025,Avena + Vicia (con barbecho),,25
+11a,2024-2025,Sorgo forrajero (sobre avena vicia pastoreada),,25
+11a,2025-2026,Pastura,,25
+11a,2026-2027,Pastura,,25
+11b,2011-2012,Pastura,,31
+11b,2012-2013,Pastura,,31
+11b,2013-2014,Pastura,,31
+11b,2014-2015,Pastura,,31
+11b,2015-2016,Pastura,,31
+11b,2016-2017,Pastura,,31
+11b,2017-2018,Pastura,,31
+11b,2018-2019,Pastura,,31
+11b,2019-2020,Pastura,,31
+11b,2020-2021,Pastura,,31
+11b,2021-2022,Pastura,,31
+11b,2022-2023,Pastura,,31
+11b,2023-2024,Pastura,,31
+11b,2024-2025,Pastura,,31
+11b,2025-2026,Pastura,,31
+11b,2026-2027,Pastura,,31
+12a,2011-2012,Soja,,17
+12a,2012-2013,Soja,2820,17
+12a,2013-2014,Trigo,4850,17
+12a,2014-2015,Alpiste,1500,17
+12a,2015-2016,Pastura,,17
+12a,2016-2017,Pastura,,17
+12a,2017-2018,Pastura,,17
+12a,2018-2019,Pastura,,17
+12a,2019-2020,Soja,2400,17
+12a,2020-2021,Trigo,5000,17
+12a,2021-2022,Avena + Vicia (con barbecho),,17
+12a,2021-2022,Maíz (sobre avena vicia de pastoreo),9400,17
+12a,2022-2023,Avena + Vicia (voleada sobre maíz),,17
+12a,2022-2023,"Soja 2° (sobre avena vicia voleada sobre maíz, pastoreada)",2300,17
+12a,2023-2024,Maíz,9840,17
+12a,2024-2025,Sorgo forrajero (con barbecho),,17
+12a,2025-2026,Avena (cosecha directa),3880,30
+12a,2025-2026,Soja 2° (sobre cebada o avena de cosecha),846,30
+12a,2026-2027,Remolacha forrajera,,30
+12b,2011-2012,Soja,,28
+12b,2012-2013,Maíz,9000,28
+12b,2013-2014,Avena (con barbecho),,28
+12b,2013-2014,Soja (sobre avena de pastoreo),3010,28
+12b,2014-2015,Maíz,11360,28
+12b,2015-2016,Soja,4000,28
+12b,2016-2017,Trigo,5780,28
+12b,2017-2018,Avena (con barbecho),,28
+12b,2017-2018,Soja (sobre avena de pastoreo),2000,28,Seca
+12b,2018-2019,Maíz,10500,28
+12b,2019-2020,Avena + Vicia (con barbecho),,28
+12b,2019-2020,Soja 2° (sobre avena de pastoreo),2400,28
+12b,2020-2021,Trigo,5000,28
+12b,2021-2022,Avena + Vicia (con barbecho),,28
+12b,2021-2022,Maíz (sobre avena vicia de pastoreo),10500,28
+12b,2022-2023,Avena + Vicia (voleada sobre maíz),,28
+12b,2022-2023,"Soja 2° (sobre avena vicia voleada sobre maíz, pastoreada)",2300,28
+12b,2023-2024,Maíz,10500,28
+12b,2024-2025,Avena + Vicia (con barbecho),,28
+12b,2024-2025,Soja (sobre avena vicia de pastoreo),3100,28
+12b,2025-2026,Maíz,,18
+12b,2026-2027,Avena + Vicia (con barbecho),,18
+12b,2026-2027,Soja (sobre avena vicia de pastoreo),,18
+13a,2011-2012,Trigo,,67
+13a,2012-2013,Avena (con barbecho),,67
+13a,2012-2013,Soja (sobre avena de pastoreo),2610,67
+13a,2013-2014,Trigo,4800,67
+13a,2014-2015,Avena + Vicia (con barbecho),,67
+13a,2014-2015,Soja (sobre avena vicia de pastoreo),3280,67
+13a,2015-2016,Soja,4200,67
+13a,2016-2017,Trigo,4980,67
+13a,2017-2018,Avena (con barbecho),,67
+13a,2017-2018,Soja 2° (sobre avena de pastoreo),1500,67
+13a,2018-2019,Cebada,4540,67
+13a,2018-2019,,,67,Granizo
+13a,2019-2020,Avena (con barbecho),,67
+13a,2019-2020,Soja 2° (sobre avena de pastoreo),2410,67
+13a,2020-2021,Cebada,5880,67
+13a,2021-2022,Avena + Vicia (con barbecho),,67
+13a,2021-2022,Girasol (sobre avena vicia de pastoreo),2700,67
+13a,2022-2023,Pastura,,67
+13a,2023-2024,Pastura,,67
+13a,2024-2025,Pastura,,67
+13a,2025-2026,Pastura,,67
+13a,2026-2027,Pastura,,67
+13b,2011-2012,Trigo,,38
+13b,2012-2013,Avena (con barbecho),,38
+13b,2012-2013,Soja (sobre avena de pastoreo),2610,38
+13b,2013-2014,Maíz,9400,38
+13b,2014-2015,Avena + Vicia (con barbecho),,38
+13b,2014-2015,Soja (sobre avena vicia de pastoreo),3280,38
+13b,2015-2016,Maíz,11000,38
+13b,2016-2017,Trigo,4980,38
+13b,2017-2018,Avena (con barbecho),,38
+13b,2017-2018,Soja 2° (sobre avena de pastoreo),1500,38
+13b,2018-2019,Cebada,4540,38
+13b,2018-2019,,,38,Granizo
+13b,2019-2020,Avena (con barbecho),,38
+13b,2019-2020,Soja 2° (sobre avena de pastoreo),2410,38
+13b,2020-2021,Cebada,5880,38
+13b,2021-2022,Avena + Vicia (con barbecho),,38
+13b,2021-2022,Girasol (sobre avena vicia de pastoreo),2350,38
+13b,2022-2023,Pastura,,38
+13b,2023-2024,Pastura,,38
+13b,2024-2025,Pastura,,38
+13b,2025-2026,Pastura,,38
+13b,2026-2027,Pastura,,38
+14a,2011-2012,Soja,,24
+14a,2012-2013,Vicia (cosecha),700,24
+14a,2012-2013,Soja 2° (sobre cebada o avena de cosecha),1560,24
+14a,2013-2014,Vicia (cosecha),700,24
+14a,2013-2014,Soja 2° (sobre cebada o avena de cosecha),1100,24
+14a,2014-2015,Ryegrass (con barbecho),,24
+14a,2015-2016,Ryegrass (con barbecho),,24
+14a,2016-2017,Ryegrass (con barbecho),,24
+14a,2017-2018,Ryegrass (con barbecho),,24
+14a,2018-2019,Ryegrass (con barbecho),,24
+14a,2019-2020,Ryegrass (con barbecho),,24
+14a,2020-2021,Ryegrass (con barbecho),,24
+14a,2021-2022,Ryegrass (con barbecho),,24
+14a,2022-2023,Ryegrass (con barbecho),,24
+14a,2023-2024,Ryegrass (con barbecho),,24
+14a,2024-2025,Ryegrass (con barbecho),,24
+14a,2025-2026,Ryegrass (con barbecho),,24
+14a,2026-2027,Ryegrass (con barbecho),,24
+14b,2011-2012,Avena (con barbecho),,44
+14b,2012-2013,Avena (con barbecho),,44
+14b,2012-2013,Soja 2° (sobre cebada o avena de cosecha),1910,44
+14b,2013-2014,Avena (cosecha directa),1800,44
+14b,2013-2014,Soja 2° (sobre cebada o avena de cosecha),1200,44
+14b,2014-2015,Avena (cosecha directa),2300,44
+14b,2015-2016,Ryegrass (con barbecho),,44
+14b,2016-2017,Ryegrass (con barbecho),,44
+14b,2017-2018,Ryegrass (con barbecho),,44
+14b,2018-2019,Ryegrass (con barbecho),,44
+14b,2019-2020,Ryegrass (con barbecho),,44
+14b,2020-2021,Ryegrass (con barbecho),,44
+14b,2021-2022,Ryegrass (con barbecho),,44
+14b,2022-2023,Ryegrass (con barbecho),,44
+14b,2023-2024,Ryegrass (con barbecho),,44
+14b,2024-2025,Ryegrass (con barbecho),,44
+14b,2025-2026,Ryegrass (con barbecho),,44
+14b,2026-2027,Ryegrass (con barbecho),,44
+15a,2011-2012,Pastura,,15
+15a,2012-2013,Soja,1910,15
+15a,2013-2014,Avena (cosecha directa),1100,15
+15a,2013-2014,Soja 2° (sobre cebada o avena de cosecha),1200,15
+15a,2014-2015,Soja,3200,15
+15a,2015-2016,Trigo,4000,15
+15a,2016-2017,Avena (con barbecho),,15
+15a,2016-2017,Soja (sobre avena de pastoreo),2850,15
+15a,2017-2018,Maíz,6800,15,Seca
+15a,2017-2018,,,15,Granizo
+15a,2018-2019,Avena (con barbecho),,15
+15a,2018-2019,Soja 2° (sobre avena de pastoreo),2650,15
+15a,2019-2020,Cebada,5800,15
+15a,2020-2021,Avena + Vicia (con barbecho),,15
+15a,2020-2021,Soja (sobre avena vicia de pastoreo),3360,15
+15a,2021-2022,Cebada,5560,15
+15a,2022-2023,Avena + Vicia (con barbecho),,15
+15a,2022-2023,Sorgo forrajero (sobre avena vicia pastoreada),,15
+15a,2023-2024,Avena (cosecha directa),4900,15
+15a,2023-2024,Soja 2° (sobre cebada o avena de cosecha),2300,15
+15a,2024-2025,Maíz,8800,15
+15a,2025-2026,Avena + Vicia (con barbecho),,15
+15a,2025-2026,Maíz (sobre avena vicia de pastoreo),8316,15
+15a,2026-2027,Pastura,,15
+15b,2011-2012,Pastura,,13
+15b,2012-2013,Pastura,,13
+15b,2013-2014,Pastura,,13
+15b,2014-2015,Pastura,,13
+15b,2015-2016,Pastura,,13
+15b,2016-2017,Avena (con barbecho),,13
+15b,2016-2017,Soja (sobre avena de pastoreo),2940,13
+15b,2017-2018,Maíz,6800,13,Seca
+15b,2017-2018,,,13,Granizo
+15b,2018-2019,Avena (con barbecho),,13
+15b,2018-2019,Soja 2° (sobre avena de pastoreo),2650,13
+15b,2019-2020,Cebada,5800,13
+15b,2020-2021,Avena + Vicia (con barbecho),,13
+15b,2020-2021,Soja (sobre avena vicia de pastoreo),3360,13
+15b,2021-2022,Cebada,5560,13
+15b,2022-2023,Avena + Vicia (con barbecho),,13
+15b,2022-2023,Sorgo forrajero (sobre avena vicia pastoreada),,13
+15b,2023-2024,Avena (cosecha directa),4900,13
+15b,2023-2024,Soja 2° (sobre cebada o avena de cosecha),2300,13
+15b,2024-2025,Maíz,8800,13
+15b,2025-2026,Avena + Vicia (con barbecho),,13
+15b,2025-2026,Maíz (sobre avena vicia de pastoreo),8316,13
+15b,2026-2027,Pastura,,13
+15c,2011-2012,Pastura,,24
+15c,2012-2013,Pastura,,24
+15c,2013-2014,Pastura,,24
+15c,2014-2015,Pastura,,24
+15c,2015-2016,Pastura,,24
+15c,2016-2017,Avena (con barbecho),,24
+15c,2016-2017,Soja (sobre avena de pastoreo),2940,24
+15c,2017-2018,Maíz,7000,24,Seca
+15c,2017-2018,,,24,Granizo
+15c,2018-2019,Avena (con barbecho),,24
+15c,2018-2019,Soja (sobre avena de pastoreo),3430,24
+15c,2019-2020,Cebada,5800,24
+15c,2020-2021,Avena + Vicia (con barbecho),,24
+15c,2020-2021,Maíz,10200,24
+15c,2021-2022,Trigo,4400,24
+15c,2022-2023,Avena + Vicia (con barbecho),,24
+15c,2022-2023,Soja (sobre avena vicia de pastoreo),2860,24
+15c,2023-2024,Trigo,7470,24
+15c,2024-2025,Avena + Vicia (con barbecho),,24
+15c,2024-2025,Soja (sobre avena vicia de pastoreo),3810,24
+15c,2025-2026,Cebada,5890,24
+15c,2026-2027,Avena + Vicia (con barbecho),,24
+15c,2026-2027,Maíz (sobre avena vicia de pastoreo),,24
+15d,2011-2012,Pastura,,20
+15d,2012-2013,Pastura,,20
+15d,2013-2014,Pastura,,20
+15d,2014-2015,Pastura,,20
+15d,2015-2016,Pastura,,20
+15d,2016-2017,Pastura,,20
+15d,2017-2018,Pastura,,20
+15d,2018-2019,Pastura,,20
+15d,2019-2020,Pastura,,20
+15d,2020-2021,Pastura,,20
+15d,2021-2022,Pastura,,20
+15d,2022-2023,Avena (cosecha directa),2600,20
+15d,2022-2023,Soja 2° (sobre cebada o avena de cosecha),2300,20
+15d,2023-2024,Trigo,7470,20
+15d,2024-2025,Avena + Vicia (con barbecho),,20
+15d,2024-2025,Soja (sobre avena vicia de pastoreo),3810,20
+15d,2025-2026,Cebada,5890,20
+15d,2026-2027,Avena + Vicia (con barbecho),,20
+15d,2026-2027,Maíz (sobre avena vicia de pastoreo),,20
+16,2011-2012,Soja,,46
+16,2012-2013,Cebada,4300,46,Ramularia
+16,2012-2013,Soja 2° (sobre cebada o avena de cosecha),1100,46
+16,2013-2014,Maíz,9100,46
+16,2014-2015,Soja,3450,46
+16,2015-2016,Maíz,10600,46
+16,2016-2017,Soja,3480,46
+16,2017-2018,Cebada,5840,46
+16,2018-2019,Avena (con barbecho),,46
+16,2018-2019,Soja (sobre avena de pastoreo),3840,46
+16,2019-2020,Maíz,9300,46
+16,2020-2021,Avena (voleada sobre maíz),,46
+16,2020-2021,"Soja (sobre avena vicia voleada sobre maíz, pastoreada)",3450,46
+16,2021-2022,Cebada,4560,46
+16,2022-2023,Avena + Vicia (con barbecho),,46
+16,2022-2023,Soja (sobre avena vicia de pastoreo),2710,46
+16,2023-2024,Maíz,8800,46
+16,2024-2025,Avena + Vicia (voleada sobre maíz),,46
+16,2024-2025,"Soja (sobre avena vicia voleada sobre maíz, pastoreada)",2300,46
+16,2025-2026,Trigo,6260,46
+16,2026-2027,Avena + Vicia (con barbecho),,46
+16,2026-2027,Maíz (sobre avena vicia de pastoreo),,46
+17,2011-2012,Pastura,,20
+17,2012-2013,Pastura,,20
+17,2013-2014,Pastura,,20
+17,2014-2015,Pastura,,20
+17,2015-2016,Pastura,,20
+17,2016-2017,Pastura,,20
+17,2017-2018,Pastura,,20
+17,2018-2019,Pastura,,20
+17,2019-2020,Pastura,,20
+17,2020-2021,Pastura,,20
+17,2021-2022,Pastura,,20
+17,2022-2023,Pastura,,20
+17,2023-2024,Avena (cosecha directa),1900,20
+17,2023-2024,Soja 2° (sobre cebada o avena de cosecha),2100,20
+17,2024-2025,Alpiste,1600,20
+17,2025-2026,Avena + Vicia (con barbecho),,20
+17,2025-2026,Soja (sobre avena vicia de pastoreo),2586,20
+17,2026-2027,Alpiste,,20
+18,2011-2012,Pastura,,30
+18,2012-2013,Pastura,,30
+18,2013-2014,Pastura,,30
+18,2014-2015,Pastura,,30
+18,2015-2016,Pastura,,30
+18,2016-2017,Pastura,,30
+18,2017-2018,Pastura,,30
+18,2018-2019,Pastura,,30
+18,2019-2020,Pastura,,30
+18,2020-2021,Pastura,,30
+18,2021-2022,Pastura,,30
+18,2022-2023,Pastura,,30
+18,2023-2024,Avena + Vicia (con barbecho),,30
+18,2023-2024,Soja (sobre avena vicia de pastoreo),4860,30
+18,2024-2025,Alpiste,1800,30
+18,2025-2026,Avena + Vicia (con barbecho),,30
+18,2025-2026,Soja (sobre avena vicia de pastoreo),3122,30
+18,2026-2027,Alpiste,,30
+19,2011-2012,Pastura,,72
+19,2012-2013,Pastura,,72
+19,2013-2014,Pastura,,72
+19,2014-2015,Pastura,,72
+19,2015-2016,Pastura,,72
+19,2016-2017,Soja,2860,72
+19,2017-2018,Cebada,5230,72
+19,2018-2019,Avena (con barbecho),,72
+19,2018-2019,Soja (sobre avena de pastoreo),3360,72
+19,2019-2020,Cebada,5800,72
+19,2020-2021,Avena + Vicia (con barbecho),,72
+19,2020-2021,Soja 2° (sobre avena vicia de pastoreo),2500,72
+19,2021-2022,Cebada,5300,72
+19,2022-2023,Avena + Vicia (con barbecho),,72
+19,2022-2023,Maíz (sobre avena vicia de pastoreo),10400,72
+19,2023-2024,Avena + Vicia (con barbecho),,39
+19,2023-2024,Soja (sobre avena vicia de pastoreo),3860,39
+19,2023-2024,Vicia (cosecha),700,33
+19,2023-2024,Soja 2° (sobre cebada o avena de cosecha),1500,33
+19,2024-2025,Cebada,4314,72
+19,2025-2026,Avena + Vicia (con barbecho),,48
+19,2025-2026,Soja (sobre avena vicia de pastoreo),2633,48
+19,2025-2026,Vicia (cosecha),605,24
+19,2025-2026,Soja 2° (sobre cebada o avena de cosecha),,24
+19,2026-2027,Avena + Vicia (con barbecho),,72
+19,2026-2027,Maíz (sobre avena vicia de pastoreo),,72
+20,2011-2012,Cebada,,75
+20,2012-2013,Soja,2470,75
+20,2013-2014,Cebada,7150,75
+20,2014-2015,Avena (con barbecho),,75
+20,2014-2015,Soja (sobre avena de pastoreo),3110,75
+20,2015-2016,Trigo,3800,75
+20,2016-2017,Avena (con barbecho),,75
+20,2016-2017,Soja (sobre avena de pastoreo),2880,75
+20,2017-2018,Cebada,5730,75
+20,2018-2019,Avena (con barbecho),,75
+20,2018-2019,Soja (sobre avena de pastoreo),3240,75
+20,2019-2020,Papa,,75
+20,2020-2021,Maíz,9500,75
+20,2021-2022,Avena + Vicia (voleada sobre maíz),,75
+20,2021-2022,"Soja (sobre avena vicia voleada sobre maíz, pastoreada)",3660,75
+20,2022-2023,Cebada,3900,75
+20,2022-2023,,,75,Helada
+20,2023-2024,Avena + Vicia (con barbecho),,75
+20,2023-2024,Soja (sobre avena vicia de pastoreo),3680,75
+20,2024-2025,Maíz,5890,75
+20,2025-2026,Avena + Vicia (voleada sobre maíz),,75
+20,2025-2026,"Soja (sobre avena vicia voleada sobre maíz, pastoreada)",2770,75
+20,2026-2027,Trigo,,75
+21,2011-2012,Soja,,55
+21,2011-2012,Soja,,20
+21,2012-2013,Cebada,4820,55,Ramularia
+21,2012-2013,Soja 2° (sobre cebada o avena de cosecha),1300,55
+21,2012-2013,Cebada,4820,20,Ramularia
+21,2012-2013,Soja 2° (sobre cebada o avena de cosecha),1300,20
+21,2013-2014,Soja,2530,55
+21,2013-2014,Maíz,9500,20
+21,2014-2015,Alpiste,1670,55
+21,2014-2015,Alpiste,1670,20
+21,2015-2016,Avena (con barbecho),,55
+21,2015-2016,Soja (sobre avena de pastoreo),3530,55
+21,2015-2016,Avena (con barbecho),,20
+21,2015-2016,Soja (sobre avena de pastoreo),3530,20
+21,2016-2017,Cebada,6330,55
+21,2016-2017,Cebada,6330,20
+21,2017-2018,Avena (con barbecho),,55
+21,2017-2018,Soja 2° (sobre avena de pastoreo),1800,55
+21,2017-2018,Avena (con barbecho),,20
+21,2017-2018,Soja 2° (sobre avena de pastoreo),1800,20
+21,2018-2019,Papa,,55
+21,2018-2019,Soja,3220,20
+21,2019-2020,Soja,2500,55
+21,2019-2020,Trigo,3800,20
+21,2020-2021,Pastura,,55
+21,2020-2021,Pastura,,20
+21,2021-2022,Pastura,,55
+21,2021-2022,Pastura,,20
+21,2022-2023,Pastura,,55
+21,2022-2023,Pastura,,20
+21,2023-2024,Pastura,,55
+21,2023-2024,Pastura,,20
+21,2024-2025,Pastura,,55
+21,2024-2025,Pastura,,20
+21,2025-2026,Pastura,,55
+21,2025-2026,Pastura,,20
+21,2026-2027,Pastura,,55
+21,2026-2027,Soja,,55
+21,2026-2027,Pastura,,20
+21,2026-2027,Soja,,20
+22,2011-2012,Cebada,,92
+22,2012-2013,Avena (con barbecho),,92
+22,2012-2013,Soja (sobre avena de pastoreo),2800,92
+22,2013-2014,Trigo,5300,92
+22,2014-2015,Avena (con barbecho),,92
+22,2014-2015,Soja (sobre avena de pastoreo),3380,92
+22,2015-2016,Cebada,5800,92
+22,2016-2017,Avena (con barbecho),,92
+22,2016-2017,Soja (sobre avena de pastoreo),2940,92
+22,2017-2018,Avena (cosecha directa),4000,92
+22,2017-2018,Pas,,92
+22,2018-2019,Pastura,,92
+22,2019-2020,Pastura,,92
+22,2020-2021,Pastura,,92
+22,2021-2022,Pastura,,92
+22,2022-2023,Pastura,,92
+22,2023-2024,Pastura,,92
+22,2024-2025,Pastura,,92
+22,2025-2026,Pastura,,92
+22,2025-2026,Soja,2866,92
+22,2026-2027,Maíz,,92
+23,2011-2012,Soja,,27
+23,2012-2013,Cebada,3960,27,Ramularia
+23,2012-2013,Soja 2° (sobre cebada o avena de cosecha),1500,27
+23,2013-2014,Maíz,9100,27
+23,2014-2015,Soja,3560,27
+23,2015-2016,Cebada,6600,27
+23,2015-2016,Soja 2° (sobre cebada o avena de cosecha),2400,27
+23,2016-2017,Maíz,13500,27
+23,2017-2018,Soja,2400,27,Seca
+23,2018-2019,Maíz,11290,27
+23,2019-2020,Avena (voleada sobre maíz),,27
+23,2019-2020,Soja (sobre avena de pastoreo),2750,27
+23,2020-2021,Trigo,5800,27
+23,2021-2022,Vicia,,27
+23,2021-2022,Maíz (con vicia de servicio),10500,27
+23,2022-2023,Avena + Vicia (voleada sobre maíz),,27
+23,2022-2023,"Soja (sobre avena vicia voleada sobre maíz, pastoreada)",3110,27
+23,2023-2024,Trigo,5680,27
+23,2024-2025,Avena + Vicia (con barbecho),,27
+23,2024-2025,Soja (sobre avena vicia de pastoreo),3100,27
+23,2025-2026,Maíz,9702,27
+23,2026-2027,Avena + Vicia (con barbecho),,27
+23,2026-2027,Soja (sobre avena vicia de pastoreo),,27
+24,2011-2012,Soja,,29
+24,2012-2013,Soja,2980,29
+24,2013-2014,Soja,2200,29
+24,2014-2015,Cebada,5340,29
+24,2015-2016,Avena (con barbecho),,29
+24,2015-2016,Soja (sobre avena de pastoreo),3600,29
+24,2016-2017,Cebada,5950,29
+24,2017-2018,Avena (con barbecho),,29
+24,2017-2018,Soja 2° (sobre avena de pastoreo),1800,29
+24,2018-2019,Soja,3500,29
+24,2019-2020,Trigo,4750,29
+24,2020-2021,Avena (con barbecho),,29
+24,2020-2021,Soja (sobre avena de pastoreo),3360,29
+24,2021-2022,Vicia,,29
+24,2021-2022,Maíz (con vicia de servicio),9350,29
+24,2022-2023,Avena + Vicia (voleada sobre maíz),,29
+24,2022-2023,"Soja (sobre avena vicia voleada sobre maíz, pastoreada)",3110,29
+24,2023-2024,Trigo,5680,29
+24,2024-2025,Avena + Vicia (con barbecho),,29
+24,2024-2025,Soja (sobre avena vicia de pastoreo),3100,29
+24,2025-2026,Maíz,7400,29
+24,2026-2027,Avena + Vicia (voleada sobre maíz),,29
+24,2026-2027,"Soja (sobre avena vicia voleada sobre maíz, pastoreada)",,29
+25a,2011-2012,Soja,,37
+25a,2012-2013,Cebada,4600,37,Ramularia
+25a,2012-2013,Soja 2° (sobre cebada o avena de cosecha),1500,37
+25a,2013-2014,Soja,2680,37
+25a,2014-2015,Cebada,6600,37
+25a,2014-2015,Soja 2° (sobre cebada o avena de cosecha),2000,37
+25a,2015-2016,Soja,4020,37
+25a,2016-2017,Cebada,6300,37
+25a,2017-2018,Avena (con barbecho),,37
+25a,2017-2018,Soja (sobre avena de pastoreo),2100,37,Seca
+25a,2018-2019,Cebada,3500,37
+25a,2018-2019,,,37,Granizo
+25a,2019-2020,Avena (con barbecho),,37
+25a,2019-2020,Soja (sobre avena de pastoreo),2780,37
+25a,2020-2021,Trigo,5400,37
+25a,2021-2022,Avena + Vicia (con barbecho),,37
+25a,2021-2022,Soja (sobre avena vicia de pastoreo),3660,37
+25a,2022-2023,Cebada,3300,37
+25a,2022-2023,,,37,Helada
+25a,2023-2024,Avena + Vicia (con barbecho),,37
+25a,2023-2024,Soja (sobre avena vicia de pastoreo),4020,37
+25a,2024-2025,Trigo,5222,37
+25a,2025-2026,Pastura,,37
+25a,2026-2027,Pastura,,37
+25b,2011-2012,Soja,,10
+25b,2012-2013,Cebada,4600,10,Ramularia
+25b,2012-2013,Soja 2° (sobre cebada o avena de cosecha),1500,10
+25b,2013-2014,Maíz,9000,10
+25b,2014-2015,Soja,3700,10
+25b,2015-2016,Soja,4020,10
+25b,2016-2017,Maíz,11800,10
+25b,2017-2018,Soja,2200,10,Seca
+25b,2018-2019,Soja,3720,10
+25b,2019-2020,Maíz,9000,10
+25b,2020-2021,Avena (voleada sobre maíz),,10
+25b,2020-2021,"Soja (sobre avena vicia voleada sobre maíz, pastoreada)",3710,10
+25b,2021-2022,Soja,3660,10
+25b,2022-2023,Cebada,3300,10
+25b,2022-2023,,,10,Helada
+25b,2023-2024,Avena + Vicia (con barbecho),,10
+25b,2023-2024,Soja (sobre avena vicia de pastoreo),4020,10
+25b,2024-2025,Trigo,5222,10
+25b,2025-2026,Pastura,,10
+25b,2026-2027,Pastura,,10
+Cerro,2011-2012,Campo natural,,141
+Cerro,2012-2013,Campo natural,,141
+Cerro,2013-2014,Campo natural,,141
+Cerro,2014-2015,Campo natural,,141
+Cerro,2015-2016,Campo natural,,141
+Cerro,2016-2017,Campo natural,,141
+Cerro,2017-2018,Campo natural,,141
+Cerro,2018-2019,Campo natural,,141
+Cerro,2019-2020,Campo natural,,141
+Cerro,2020-2021,Campo natural,,141
+Cerro,2021-2022,Ryegrass (con barbecho),,141
+Cerro,2022-2023,Ryegrass (con barbecho),,141
+Cerro,2023-2024,Ryegrass (con barbecho),,141
+Cerro,2024-2025,Ryegrass (con barbecho),,141
+Cerro,2025-2026,Ryegrass (con barbecho),,141
+Cerro,2026-2027,Ryegrass (con barbecho),,141
+28,2011-2012,Cebada,,40
+28,2012-2013,Soja,2300,40
+28,2013-2014,Cebada,6310,40
+28,2014-2015,Avena (con barbecho),,40
+28,2014-2015,Soja (sobre avena de pastoreo),3110,40
+28,2015-2016,Cebada,6260,40
+28,2016-2017,Avena (con barbecho),,40
+28,2016-2017,Soja (sobre avena de pastoreo),2940,40
+28,2017-2018,Cebada,3200,40
+28,2017-2018,,,40,Granizo
+28,2018-2019,Avena (con barbecho),,40,Granizo
+28,2018-2019,Soja (sobre avena de pastoreo),3320,40
+28,2019-2020,Cebada,5740,40
+28,2020-2021,Papa,,40
+28,2021-2022,Cebada,4850,40
+28,2021-2022,,,40,Granizo
+28,2022-2023,Vicia (cosecha),850,40
+28,2022-2023,Soja 2° (sobre cebada o avena de cosecha),1400,40
+28,2023-2024,Cebada,5400,40
+28,2023-2024,,,40,Viento
+28,2024-2025,Vicia (cosecha),700,40
+28,2024-2025,Soja 2° (sobre avena vicia de pastoreo),700,40
+28,2025-2026,Trigo,6000,40
+28,2025-2026,Soja 2° (sobre cebada o avena de cosecha),,40
+28,2026-2027,Arveja,,40
+28,2026-2027,Soja 2° (sobre cebada o avena de cosecha),,40
+29,2011-2012,Cebada,,125
+29,2012-2013,Soja,2520,125
+29,2013-2014,Cebada,6310,125
+29,2014-2015,Avena (con barbecho),,125
+29,2014-2015,Soja (sobre avena de pastoreo),3110,125
+29,2015-2016,Cebada,6260,125
+29,2016-2017,Avena (con barbecho),,125
+29,2016-2017,Soja (sobre avena de pastoreo),2940,125
+29,2017-2018,Cebada,3200,125
+29,2017-2018,,,125,Granizo
+29,2018-2019,Avena (con barbecho),,125,Granizo
+29,2018-2019,Soja (sobre avena de pastoreo),3320,125
+29,2019-2020,Cebada,5740,125
+29,2020-2021,Avena (con barbecho),,125
+29,2020-2021,Soja (sobre avena de pastoreo),2940,125
+29,2021-2022,Cebada,4850,125
+29,2021-2022,,,125,Granizo
+29,2022-2023,Avena + Vicia (con barbecho),,125
+29,2022-2023,Soja 2° (sobre avena vicia de pastoreo),2310,125
+29,2023-2024,Cebada,5400,125
+29,2023-2024,,,125,Viento
+29,2024-2025,Avena + Vicia (con barbecho),,125
+29,2024-2025,Soja (sobre avena vicia de pastoreo),2821,125
+29,2025-2026,Trigo,6308,125
+29,2026-2027,Avena + Vicia (con barbecho),,125
+29,2026-2027,Soja (sobre avena vicia de pastoreo),,125
+7aa,2026-2027,Avena (cosecha directa),,41
+7aa,2026-2027,Soja 2° (sobre cebada o avena de cosecha),,41

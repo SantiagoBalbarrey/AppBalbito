@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Las 2 N · Rotaciones y rendimientos</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="config.js"></script>
+</head>
+<body>
+  <header>
+    <div>
+      <h1 id="titulo">Las 2 N</h1>
+      <p class="sub">Rotaciones, rendimientos y eventos por lote y campaña</p>
+    </div>
+    <div class="estado">
+      <span id="origen">Cargando datos…</span>
+      <button id="recargar" type="button">Actualizar</button>
+    </div>
+  </header>
+
+  <section class="filtros">
+    <label>Campaña
+      <select id="f-campana"></select>
+    </label>
+    <label>Cultivo
+      <select id="f-cultivo"></select>
+    </label>
+    <label>Lote
+      <select id="f-lote"></select>
+    </label>
+    <button id="limpiar" type="button">Limpiar filtros</button>
+  </section>
+
+  <section class="kpis">
+    <div class="kpi"><span>Lotes</span><strong id="k-lotes">–</strong></div>
+    <div class="kpi"><span>Hectáreas</span><strong id="k-ha">–</strong></div>
+    <div class="kpi"><span>Rendimiento promedio</span><strong id="k-rend">–</strong><small>kg/ha, ponderado por hectárea</small></div>
+    <div class="kpi"><span>Eventos registrados</span><strong id="k-ev">–</strong></div>
+  </section>
+
+  <main class="grid">
+    <article class="card ancho">
+      <h2>Rendimiento por campaña</h2>
+      <p class="nota">Promedio ponderado por hectárea, kg/ha. Cada línea es un cultivo principal.</p>
+      <div class="chart-box"><canvas id="c-campana"></canvas></div>
+    </article>
+
+    <article class="card">
+      <h2>Ranking de lotes</h2>
+      <p class="nota">Rendimiento promedio por lote, con el cultivo seleccionado en Filtros.</p>
+      <div class="chart-box alto"><canvas id="c-lotes"></canvas></div>
+    </article>
+
+    <article class="card">
+      <h2>Eventos por campaña</h2>
+      <p class="nota">Cantidad de registros con cada evento.</p>
+      <div class="chart-box alto"><canvas id="c-eventos"></canvas></div>
+    </article>
+
+    <article class="card ancho">
+      <h2>Mapa de calor: lote × campaña</h2>
+      <label class="inline">Cultivo
+        <select id="hm-cultivo"></select>
+      </label>
+      <div id="heatmap" class="heatmap-wrap"></div>
+    </article>
+
+    <article class="card">
+      <h2>Impacto de eventos</h2>
+      <p class="nota">Promedio simple por registro, con evento frente a sin evento. Solo cultivos con al menos 5 registros de cada tipo.</p>
+      <div id="impacto"></div>
+    </article>
+
+    <article class="card">
+      <h2>Rendimiento por cultivo</h2>
+      <p class="nota">Promedio ponderado por hectárea en la selección actual.</p>
+      <div id="tabla-cultivo"></div>
+    </article>
+
+    <article class="card ancho">
+      <h2>Detalle</h2>
+      <input id="buscar" type="search" placeholder="Buscar por lote, cultivo, campaña o evento…">
+      <div class="tabla-scroll">
+        <table id="detalle">
+          <thead>
+            <tr><th>Lote</th><th>Campaña</th><th>Cultivo</th><th>Rendimiento (kg/ha)</th><th>Hectáreas</th><th>Eventos</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    Datos: pestaña "Tabla" de la planilla de Las 2 N. Rendimientos en kg/ha; hectáreas por lote y campaña.
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
