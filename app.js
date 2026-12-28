@@ -446,7 +446,17 @@ function pasturaYPastoreo() {
       const vienePastura = previas.some((r) => r.base === "Pastura");
       for (const cur of actuales) {
         if (cur.rend == null || SIN_CULTIVO.includes(cur.base)) continue;
-        if (vienePastura) (despuesPastura[cur.cultivo] ||= []).push(cur);
+        // Cultivos "sobre avena … pastoreada" se sembraron sobre la avena de la misma campaña
+        const pastoreada = /sobre avena.*pastore/i.test(cur.cultivo)
+          ? actuales.filter((a) => a.base === "Avena" && a.rend == null)
+          : [];
+        if (vienePastura) {
+          const cadena = pastoreada.length ? pastoreada[0].cultivo + " → " + cur.cultivo : cur.cultivo;
+          (despuesPastura["Pastura → " + cadena] ||= []).push(cur);
+        }
+        for (const a of pastoreada) {
+          pastoreo.push({ lote, campana: cur.campana, avena: a.cultivo, sig: cur.cultivo, rend: cur.rend, ha: cur.ha });
+        }
         for (const prev of previas) {
           if (prev.base === "Avena" && prev.rend == null) {
             pastoreo.push({ lote, campana: cur.campana, avena: prev.cultivo, sig: cur.cultivo, rend: cur.rend, ha: cur.ha });
