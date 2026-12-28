@@ -6,7 +6,7 @@ Se publica como sitio estático con GitHub Pages. No tiene servidor, base de dat
 
 ## Qué muestra
 
-- **Campo:** la lectura de una campaña (hectáreas y rinde de cada cultivo contra su promedio histórico, lotes que repiten cultivo y eventos) junto al mapa de rotación: cada fila es un lote, cada columna una campaña y cada color un cultivo. El botón **Rindes** pinta el mismo mapa según cuánto rindió cada cosecha.
+- **Campo:** la lectura de una campaña (hectáreas y rinde de cada cultivo contra su promedio histórico, lotes que repiten cultivo y eventos) junto al mapa de rotación: cada fila es un lote, cada columna una campaña y cada color un cultivo. El botón **Rindes** muestra en el mismo mapa cuánto se alejó cada cosecha del promedio histórico de su cultivo, en %; al tocar un cultivo se ven sus kg/ha.
 - **Rindes:** todas las cosechas de un cultivo campaña por campaña y los lotes ordenados según cuánto rinden frente al promedio del campo.
 - **Rotación:** rinde según el cultivo anterior, después de pastura y después de avena pastoreada.
 - **Clima:** lluvia mes a mes de cada campaña, granizo, seca, ramularia, helada y viento por campaña, y cuánto rinde quitó cada uno.

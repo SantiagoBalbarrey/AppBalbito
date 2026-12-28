@@ -322,6 +322,7 @@ function pintarMapa() {
   const porCelda = agrupar(DATA, (r) => r.lote + "|" + r.campana);
   const rinde = E.modo === "rinde";
   const vistas = basesConRinde();
+  if (rinde && E.cultivo && !vistas.includes(E.cultivo)) E.cultivo = "";
   const presentes = [...agrupar(DATA, (r) => r.base)].sort((a, b) => b[1].length - a[1].length).map(([b]) => b)
     .filter((b) => b !== "Sin cultivo" && (!rinde || vistas.includes(b)));
 
@@ -334,7 +335,7 @@ function pintarMapa() {
     if (rinde) {
       if (r.rend == null) return "";
       const [f, t] = colorRinde(r.vsHist ?? 0);
-      return `<i data-b="${esc(r.base)}" style="background:${f};color:${t}">${Math.round(r.rend / 100)}</i>`;
+      return `<i data-b="${esc(r.base)}" style="background:${f};color:${t};--cult:${bg}">${E.cultivo ? fmt(r.rend) + (r.clase === "Soja de 2ª" ? "<sup>2ª</sup>" : "") : pct(r.vsHist ?? 0).replace(" %", "")}</i>`;
     }
     return `<i data-b="${esc(r.base)}" style="background:${bg};color:${fg}">${r.clase === "Soja de 2ª" ? "S2" : ab}</i>`;
   };
@@ -348,7 +349,9 @@ function pintarMapa() {
         return `<span class="celda${c === E.campana ? " sel" : ""}" data-lote="${esc(l)}" data-camp="${c}">${rs.map(parte).join("")}</span>`;
       }).join("") + "</div>").join("") + "</div>";
   $("#mapa-nota").innerHTML = rinde
-    ? `<span class="escala"></span>El color compara cada rinde con el promedio histórico de ese cultivo: naranja por debajo, azul por encima. En pantalla grande, el número está en quintales por hectárea.`
+    ? (E.cultivo
+      ? `<span class="escala"></span>Rinde de ${esc(E.cultivo.toLowerCase())} <span class="solo-pc">en kg/ha</span>. Naranja: por debajo de su promedio histórico. Azul: por encima.${E.cultivo === "Soja" ? " La soja de 2ª se compara solo con otras de 2ª." : ""} <span class="solo-cel">Tocá una celda para ver el número.</span> Tocá ${esc(E.cultivo)} otra vez para volver a ver todos.`
+      : `<span class="escala"></span>Cuánto rindió cada cosecha frente al promedio histórico de ese cultivo. <span class="solo-pc">El número es el %: +20 es un 20 % más.</span> <span class="solo-cel">Naranja: por debajo. Azul: por encima. Tocá una celda para ver el número.</span> La línea de abajo indica el cultivo. <span class="solo-pc">Tocá un cultivo para ver sus kg/ha.</span>`)
     : `Cada fila es un lote y cada columna una campaña. Una celda partida tuvo más de un cultivo en la campaña. Tocá una celda para abrir el lote.`;
   resaltar();
 }
@@ -700,7 +703,7 @@ function iniciar() {
     else if ((b = t("[data-lote]"))) abrirFicha(b.dataset.lote, b.dataset.camp);
     else if ((b = t("[data-campana]"))) cambiar({ campana: b.dataset.campana });
     else if ((b = t("[data-modo]"))) cambiar({ modo: b.dataset.modo });
-    else if ((b = t("[data-resalta]"))) { E.cultivo = E.cultivo === b.dataset.resalta ? "" : b.dataset.resalta; E.tipo = ""; resaltar(); guardarVista(); }
+    else if ((b = t("[data-resalta]"))) { E.cultivo = E.cultivo === b.dataset.resalta ? "" : b.dataset.resalta; E.tipo = ""; if (E.modo === "rinde") pintarMapa(); else resaltar(); guardarVista(); }
     else if ((b = t("[data-cultivo]"))) cambiar({ cultivo: b.dataset.cultivo, tipo: "" });
     else if ((b = t("[data-evento]"))) detalleEvento(b.dataset.evento, b.dataset.c);
   });

@@ -114,6 +114,11 @@ section > h2:not(:first-child), #antecesor h2:not(:first-child), .dos { margin-t
 @media (hover: hover) { .celda:hover { outline: 2px solid var(--tinta); position: relative; z-index: 2; } }
 .celda i { flex: 1; min-width: 0; display: grid; place-items: center; overflow: hidden; font: 600 12px/1 Archivo, sans-serif; font-stretch: 82%; transition: opacity .25s; }
 .celda i.off { opacity: .1; }
+.mapa.rinde i { border-bottom: 4px solid var(--cult); }
+.mapa.rinde i.off { display: none; }
+.celda i:has(sup) { display: flex; justify-content: center; align-items: center; }
+.celda sup { font-size: 9px; margin: -5px 0 0 1px; }
+.solo-cel { display: none; }
 .escala { display: inline-block; width: 90px; height: 10px; margin-right: 8px; background: linear-gradient(90deg, #b8481e, #eef1ec, #125c68); }
 
 /* ---------- rindes ---------- */
@@ -285,7 +290,9 @@ th.num { text-align: right; }
   /* El campo entero entra en el ancho del celular */
   .fila { grid-template-columns: 38px repeat(var(--n), minmax(0, 1fr)); gap: 1px; margin-bottom: 1px; }
   .celda { height: 28px; gap: 0; }
-  .celda i { font-size: 0; }
+  .celda i, .celda sup { font-size: 0; }
+  .solo-pc { display: none; }
+  .solo-cel { display: inline; }
   .cab button { font-size: 11px; font-stretch: 75%; padding: 8px 0; line-height: 1.1; }
   .leyenda, .chips { flex-wrap: nowrap; overflow-x: auto; margin-inline: -16px; padding-inline: 16px; scrollbar-width: none; }
   .leyenda button, .chips button { flex: none; min-height: 40px; }
