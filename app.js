@@ -322,8 +322,105 @@ function tablaDetalle(rs) {
 
 // ---------- render ----------
 
+// ---------- análisis agronómico ----------
+
+const NO_ROTA = ["Pastura", "Campo natural", "Sin cultivo"];
+
+function poblarAnalisis() {
+  const bases = valoresUnicos("base").sort(coll.compare);
+  const lotes = valoresUnicos("lote").sort(coll.compare);
+  const setSel = (el, lista, previo, def) => {
+    el.innerHTML = lista.map((v) => `<option value="${esc(v)}">${esc(v)}</option>`).join("");
+    el.value = previo && lista.includes(previo) ? previo : def;
+  };
+  const fl = $("#f-lote").value;
+  setSel($("#an-lote"), lotes, fl !== "Todos" ? fl : $("#an-lote").value, lotes[0]);
+  setSel($("#an-cultivo"), bases, $("#an-cultivo").value, bases.includes("Soja") ? "Soja" : bases[0]);
+}
+
+function analisis() {
+  historialLote();
+  antecesor();
+  desvios();
+}
+
+function historialLote() {
+  const lote = $("#an-lote").value;
+  const rs = DATA.filter((r) => r.lote === lote);
+  if (!rs.length) {
+    $("#historial").innerHTML = "<p class='nota'>Sin datos para este lote.</p>";
+    return;
+  }
+  const campanas = [...new Set(rs.map((r) => r.campana))].sort();
+  let previos = new Set();
+  const filas = campanas.map((c) => {
+    const del = rs.filter((r) => r.campana === c);
+    const bases = [...new Set(del.map((r) => r.base))];
+    const repite = bases.filter((b) => previos.has(b) && !NO_ROTA.includes(b));
+    previos = new Set(bases);
+    return { c, bases, v: wavg(del), repite };
+  });
+  $("#historial").innerHTML =
+    `<table><thead><tr><th>Campaña</th><th>Cultivos</th><th class="num">kg/ha</th><th>Alerta</th></tr></thead><tbody>` +
+    filas.map((f) =>
+      `<tr><td>${esc(f.c)}</td><td>${esc(f.bases.join(" + "))}</td><td class="num">${fmt(f.v)}</td>` +
+      `<td>${f.repite.length ? "Repite " + esc(f.repite.join(", ")) : ""}</td></tr>`
+    ).join("") +
+    "</tbody></table>";
+}
+
+function antecesor() {
+  const target = $("#an-cultivo").value;
+  const grupos = {};
+  const porLote = {};
+  for (const r of DATA) (porLote[r.lote] ||= []).push(r);
+  for (const lote in porLote) {
+    const rs = porLote[lote];
+    const campanas = [...new Set(rs.map((r) => r.campana))].sort();
+    const basesPor = {};
+    for (const r of rs) (basesPor[r.campana] ||= new Set()).add(r.base);
+    campanas.forEach((c, i) => {
+      if (i === 0) return;
+      const prev = [...basesPor[campanas[i - 1]]];
+      for (const r of rs) {
+        if (r.campana !== c || r.base !== target || r.rend == null) continue;
+        for (const p of prev) (grupos[p] ||= []).push(r);
+      }
+    });
+  }
+  const filas = Object.entries(grupos)
+    .map(([p, arr]) => ({ p, n: arr.length, v: wavg(arr) }))
+    .filter((f) => f.v != null)
+    .sort((a, b) => b.v - a.v);
+  $("#antecesor").innerHTML = filas.length
+    ? `<table><thead><tr><th>Antecesor</th><th class="num">Registros</th><th class="num">kg/ha</th></tr></thead><tbody>` +
+      filas.map((f) => `<tr><td>${esc(f.p)}</td><td class="num">${fmt(f.n)}</td><td class="num">${fmt(f.v)}</td></tr>`).join("") +
+      "</tbody></table>"
+    : "<p class='nota'>Sin datos suficientes para este cultivo.</p>";
+}
+
+function desvios() {
+  const target = $("#an-cultivo").value;
+  const todos = DATA.filter((r) => r.base === target && r.rend != null);
+  const prom = wavg(todos);
+  const c = $("#f-campana").value;
+  const l = $("#f-lote").value;
+  const filas = todos
+    .filter((r) => (c === "Todas" || r.campana === c) && (l === "Todos" || r.lote === l))
+    .map((r) => ({ ...r, dev: prom ? ((r.rend - prom) / prom) * 100 : null }))
+    .sort((a, b) => (a.dev ?? 0) - (b.dev ?? 0));
+  const cab = `<p class="nota">Promedio histórico de ${esc(target)}: ${fmt(prom)} kg/ha (${fmt(todos.length)} registros).</p>`;
+  $("#desvio").innerHTML = cab + (filas.length
+    ? `<div class="tabla-scroll"><table><thead><tr><th>Lote</th><th>Campaña</th><th>Cultivo</th><th class="num">kg/ha</th><th class="num">Desvío</th></tr></thead><tbody>` +
+      filas.map((f) => `<tr><td>${esc(f.lote)}</td><td>${esc(f.campana)}</td><td>${esc(f.cultivo)}</td><td class="num">${fmt(f.rend)}</td><td class="num">${fmt(f.dev, 1)}%</td></tr>`).join("") +
+      "</tbody></table></div>"
+    : "<p class='nota'>Sin registros con los filtros actuales.</p>");
+}
+
 function render() {
   const rs = filtrar(true);
+  poblarAnalisis();
+  analisis();
   kpis(rs);
   graficoCampanas(filtrar(true));
   graficoLotes(filtrar(true));
@@ -377,6 +474,8 @@ function iniciar() {
   $("#f-cultivo").addEventListener("change", () => { poblarTipos(); render(); });
   for (const id of ["#f-campana", "#f-tipo", "#f-lote"]) $(id).addEventListener("change", render);
   $("#hm-cultivo").addEventListener("change", mapaCalor);
+  $("#an-lote").addEventListener("change", analisis);
+  $("#an-cultivo").addEventListener("change", analisis);
   $("#buscar").addEventListener("input", () => tablaDetalle(filtrar(true)));
   $("#limpiar").addEventListener("click", () => {
     $("#f-campana").value = "Todas";

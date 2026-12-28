@@ -84,6 +84,30 @@
     </article>
 
     <article class="card ancho">
+      <h2>Historial por lote</h2>
+      <label class="inline">Lote
+        <select id="an-lote"></select>
+      </label>
+      <p class="nota">Cultivos y rendimiento de cada campaña. "Repite" marca un cultivo que también se sembró en la campaña anterior del mismo lote. Pastura y campo natural no cuentan.</p>
+      <div id="historial"></div>
+    </article>
+
+    <article class="card">
+      <h2>Efecto del cultivo anterior</h2>
+      <label class="inline">Cultivo
+        <select id="an-cultivo"></select>
+      </label>
+      <p class="nota">Rendimiento del cultivo elegido según lo que se sembró en el mismo lote la campaña anterior. Un registro puede contar en más de un antecesor.</p>
+      <div id="antecesor"></div>
+    </article>
+
+    <article class="card">
+      <h2>Campañas frente al promedio</h2>
+      <p class="nota">Desvío de cada registro respecto del promedio histórico del cultivo elegido en "Efecto del cultivo anterior". Respeta los filtros de Campaña y Lote.</p>
+      <div id="desvio"></div>
+    </article>
+
+    <article class="card ancho">
       <h2>Detalle</h2>
       <input id="buscar" type="search" placeholder="Buscar por lote, cultivo, campaña o evento…">
       <div class="tabla-scroll">
