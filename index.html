@@ -6,179 +6,171 @@
   <title>Rotaciones y Rendimientos</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=5">
   <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="config.js"></script>
 </head>
 <body>
-  <header class="top">
-    <div class="marca">
-      <h1 id="titulo">Rotaciones y Rendimientos</h1>
-      <span id="origen">Cargando datos…</span>
+  <div class="app">
+    <aside class="lateral">
+      <header class="marca">
+        <h1 id="titulo">Rotaciones y Rendimientos</h1>
+        <span id="origen">Cargando datos…</span>
+        <button id="recargar" type="button">Actualizar</button>
+      </header>
+
+      <section class="filtros" aria-label="Filtros">
+        <h2 class="etiqueta">Filtrar</h2>
+        <label>Campaña<select id="f-campana"></select></label>
+        <label>Cultivo<select id="f-cultivo"></select></label>
+        <label id="lbl-tipo" hidden>Tipo de cultivo<select id="f-tipo"></select></label>
+        <label>Lote<select id="f-lote"></select></label>
+        <button id="limpiar" type="button" class="secundario">Limpiar filtros</button>
+      </section>
+
+      <nav class="pestanas" role="tablist" aria-label="Secciones">
+        <button role="tab" data-tab="resumen" aria-selected="true" class="activa">Resumen</button>
+        <button role="tab" data-tab="lote" aria-selected="false">Por lote</button>
+        <button role="tab" data-tab="rotacion" aria-selected="false">Rotación</button>
+        <button role="tab" data-tab="pastura" aria-selected="false">Pastura</button>
+        <button role="tab" data-tab="eventos" aria-selected="false">Eventos</button>
+        <button role="tab" data-tab="detalle" aria-selected="false">Detalle</button>
+      </nav>
+    </aside>
+
+    <div class="contenido">
+      <main>
+        <!-- RESUMEN -->
+        <section class="panel" data-panel="resumen" role="tabpanel">
+          <p class="guia">El campo en cifras, con los filtros de la izquierda. Las hectáreas suman cada sector de un lote una vez por campaña.</p>
+          <div class="cifras">
+            <div><strong id="k-lotes">–</strong><span>lotes</span></div>
+            <div><strong id="k-ha">–</strong><span>hectáreas</span></div>
+            <div><strong id="k-rend">–</strong><span>kg/ha promedio</span><small>ponderado por hectárea</small></div>
+            <div><strong id="k-ev">–</strong><span>eventos registrados</span></div>
+          </div>
+
+          <article class="bloque">
+            <header class="cabecera">
+              <div>
+                <h2>Mapa del campo</h2>
+                <p class="nota">Cada celda es un lote en una campaña. Verde: por encima del promedio del cultivo. Óxido: por debajo.</p>
+              </div>
+              <label class="inline">Cultivo <select id="hm-cultivo"></select></label>
+            </header>
+            <div id="heatmap" class="heatmap-wrap"></div>
+          </article>
+
+          <div class="dos">
+            <article class="bloque">
+              <header class="cabecera"><div><h2>Rendimiento por campaña</h2><p class="nota">Promedio ponderado por hectárea, kg/ha.</p></div></header>
+              <div class="grafico"><canvas id="c-campana"></canvas></div>
+            </article>
+            <article class="bloque">
+              <header class="cabecera"><div><h2>Ranking de lotes</h2><p class="nota">Con el cultivo elegido en Filtrar.</p></div></header>
+              <div class="grafico alto"><canvas id="c-lotes"></canvas></div>
+            </article>
+          </div>
+
+          <details class="glosario">
+            <summary>Cómo leer las pestañas</summary>
+            <dl>
+              <dt>Repite</dt><dd>El mismo cultivo se sembró en dos campañas seguidas en el mismo lote.</dd>
+              <dt>Antecesor</dt><dd>Lo que se sembró en el lote la campaña anterior.</dd>
+              <dt>Pastoreada</dt><dd>Avena sin rendimiento: se usó para pastoreo con hacienda, no se cosechó.</dd>
+              <dt>Desvío</dt><dd>Cuánto se alejó un rendimiento del promedio histórico de ese cultivo, en porcentaje.</dd>
+              <dt>Ponderado por hectárea</dt><dd>Un lote de 100 ha pesa más que uno de 10 ha en el promedio.</dd>
+            </dl>
+          </details>
+        </section>
+
+        <!-- POR LOTE -->
+        <section class="panel" data-panel="lote" role="tabpanel" hidden>
+          <p class="guia">Qué rinde cada cultivo y qué campañas quedaron por encima o por debajo de lo habitual.</p>
+          <div class="dos">
+            <article class="bloque">
+              <header class="cabecera"><div><h2>Rendimiento por cultivo</h2><p class="nota">Promedio ponderado por hectárea, con la selección actual.</p></div></header>
+              <div id="tabla-cultivo"></div>
+            </article>
+            <article class="bloque">
+              <header class="cabecera"><div><h2>Campañas frente al promedio</h2><p class="nota">Desvío respecto del promedio histórico del cultivo elegido en Rotación.</p></div></header>
+              <div id="desvio"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ROTACIÓN -->
+        <section class="panel" data-panel="rotacion" role="tabpanel" hidden>
+          <p class="guia">Qué se sembró en cada lote, campaña por campaña, y qué rindió cada cultivo según su antecesor. Estas tablas tienen sus propios selectores.</p>
+          <article class="bloque">
+            <header class="cabecera">
+              <div><h2>Historial por lote</h2><p class="nota">"Repite" marca un cultivo que también se sembró en la campaña anterior del mismo lote.</p></div>
+              <label class="inline">Lote <select id="an-lote"></select></label>
+            </header>
+            <div id="historial"></div>
+          </article>
+          <article class="bloque">
+            <header class="cabecera">
+              <div><h2>Efecto del cultivo anterior</h2><p class="nota">Rendimiento del cultivo según lo que se sembró en el mismo lote la campaña anterior.</p></div>
+              <label class="inline">Cultivo <select id="an-cultivo"></select></label>
+            </header>
+            <div id="antecesor"></div>
+          </article>
+        </section>
+
+        <!-- PASTURA -->
+        <section class="panel" data-panel="pastura" role="tabpanel" hidden>
+          <p class="guia">Pasturas y avenas pastoreadas: cuántas campañas estuvo cada lote en pastura y qué se sembró después.</p>
+          <article class="bloque">
+            <header class="cabecera"><div><h2>Pastura y campañas</h2><p class="nota">Campo natural y sin cultivo no cuentan.</p></div></header>
+            <div id="pastura-lotes"></div>
+          </article>
+          <article class="bloque">
+            <header class="cabecera"><div><h2>Después de pastura</h2><p class="nota">Si el cultivo se sembró sobre avena pastoreada, se muestra la cadena completa.</p></div></header>
+            <div id="pastura-despues"></div>
+          </article>
+          <article class="bloque">
+            <header class="cabecera"><div><h2>Después de avena pastoreada</h2><p class="nota">Avenas sin rendimiento y el cultivo que se sembró después en el mismo lote.</p></div></header>
+            <div id="pastoreo-avena"></div>
+          </article>
+        </section>
+
+        <!-- EVENTOS -->
+        <section class="panel" data-panel="eventos" role="tabpanel" hidden>
+          <p class="guia">Eventos climáticos registrados y cuánto cambió el rendimiento cuando ocurrieron.</p>
+          <div class="dos">
+            <article class="bloque">
+              <header class="cabecera"><div><h2>Eventos por campaña</h2><p class="nota">Cantidad de registros con cada evento.</p></div></header>
+              <div class="grafico"><canvas id="c-eventos"></canvas></div>
+            </article>
+            <article class="bloque">
+              <header class="cabecera"><div><h2>Impacto de eventos</h2><p class="nota">Evento frente a sin evento. Solo cultivos con al menos 5 registros de cada tipo.</p></div></header>
+              <div id="impacto"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- DETALLE -->
+        <section class="panel" data-panel="detalle" role="tabpanel" hidden>
+          <p class="guia">Todos los registros de la planilla con los filtros de la izquierda.</p>
+          <article class="bloque">
+            <input id="buscar" type="search" placeholder="Buscar por lote, cultivo, campaña o evento" aria-label="Buscar registros">
+            <div class="tabla-scroll">
+              <table id="detalle">
+                <thead>
+                  <tr><th>Lote</th><th>Campaña</th><th>Cultivo</th><th class="num">Rendimiento (kg/ha)</th><th class="num">Hectáreas</th><th>Eventos</th></tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+      </main>
     </div>
-    <button id="recargar" type="button">Actualizar</button>
-  </header>
+  </div>
 
-  <section class="filtros" aria-label="Filtros">
-    <label>Campaña
-      <select id="f-campana"></select>
-    </label>
-    <label>Cultivo
-      <select id="f-cultivo"></select>
-    </label>
-    <label id="lbl-tipo" hidden>Tipo de cultivo
-      <select id="f-tipo"></select>
-    </label>
-    <label>Lote
-      <select id="f-lote"></select>
-    </label>
-    <button id="limpiar" type="button" class="secundario">Limpiar</button>
-  </section>
-
-  <nav class="pestanas" role="tablist" aria-label="Secciones">
-    <button role="tab" data-tab="resumen" aria-selected="true" class="activa">Resumen</button>
-    <button role="tab" data-tab="lote" aria-selected="false">Por lote</button>
-    <button role="tab" data-tab="rotacion" aria-selected="false">Rotación</button>
-    <button role="tab" data-tab="pastura" aria-selected="false">Pastura</button>
-    <button role="tab" data-tab="eventos" aria-selected="false">Eventos</button>
-    <button role="tab" data-tab="detalle" aria-selected="false">Detalle</button>
-  </nav>
-
-  <main>
-    <!-- RESUMEN -->
-    <section class="panel activo" data-panel="resumen" role="tabpanel">
-      <p class="guia">Cifras generales del campo con los filtros de arriba. Las hectáreas suman cada sector de un lote una sola vez por campaña.</p>
-      <div class="kpis">
-        <div><span>Lotes</span><strong id="k-lotes">–</strong></div>
-        <div><span>Hectáreas</span><strong id="k-ha">–</strong></div>
-        <div><span>Rendimiento promedio</span><strong id="k-rend">–</strong><small>kg/ha, ponderado por hectárea</small></div>
-        <div><span>Eventos registrados</span><strong id="k-ev">–</strong></div>
-      </div>
-      <div class="dos">
-        <article class="tarjeta grande">
-          <h2>Rendimiento por campaña</h2>
-          <p class="nota">Promedio ponderado por hectárea. Cada línea es un cultivo principal.</p>
-          <div class="grafico"><canvas id="c-campana"></canvas></div>
-        </article>
-        <article class="tarjeta grande">
-          <h2>Ranking de lotes</h2>
-          <p class="nota">Rendimiento promedio por lote con el cultivo elegido en Filtros.</p>
-          <div class="grafico"><canvas id="c-lotes"></canvas></div>
-        </article>
-      </div>
-      <details class="glosario">
-        <summary>Cómo leer las pestañas</summary>
-        <dl>
-          <dt>Repite</dt><dd>El mismo cultivo se sembró en dos campañas seguidas en el mismo lote.</dd>
-          <dt>Antecesor</dt><dd>Lo que se sembró en el lote la campaña anterior.</dd>
-          <dt>Pastoreada</dt><dd>Avena sin rendimiento: se usó para pastoreo con hacienda, no se cosechó.</dd>
-          <dt>Desvío</dt><dd>Cuánto se alejó un rendimiento del promedio histórico de ese cultivo, en porcentaje.</dd>
-          <dt>Ponderado por hectárea</dt><dd>Un lote de 100 ha pesa más que uno de 10 ha en el promedio.</dd>
-        </dl>
-      </details>
-    </section>
-
-    <!-- POR LOTE -->
-    <section class="panel" data-panel="lote" role="tabpanel" hidden>
-      <p class="guia">Cómo rinde cada lote y cada cultivo, y cuáles campañas quedaron por encima o por debajo de lo habitual.</p>
-      <article class="tarjeta">
-        <h2>Mapa de calor: lote × campaña</h2>
-        <label class="inline">Cultivo
-          <select id="hm-cultivo"></select>
-        </label>
-        <div id="heatmap" class="heatmap-wrap"></div>
-      </article>
-      <div class="dos">
-        <article class="tarjeta">
-          <h2>Rendimiento por cultivo</h2>
-          <p class="nota">Promedio ponderado por hectárea en la selección actual.</p>
-          <div id="tabla-cultivo"></div>
-        </article>
-        <article class="tarjeta">
-          <h2>Campañas frente al promedio</h2>
-          <p class="nota">Desvío de cada registro frente al promedio histórico del cultivo elegido en Rotación. Respeta Campaña y Lote.</p>
-          <div id="desvio"></div>
-        </article>
-      </div>
-    </section>
-
-    <!-- ROTACIÓN -->
-    <section class="panel" data-panel="rotacion" role="tabpanel" hidden>
-      <p class="guia">Qué se sembró en cada lote, campaña por campaña, y qué rindió cada cultivo según su antecesor. Estas tablas usan sus propios selectores de lote y cultivo.</p>
-      <article class="tarjeta">
-        <h2>Historial por lote</h2>
-        <label class="inline">Lote
-          <select id="an-lote"></select>
-        </label>
-        <p class="nota">"Repite" marca un cultivo que también se sembró en la campaña anterior del mismo lote. Pastura y campo natural no cuentan.</p>
-        <div id="historial"></div>
-      </article>
-      <article class="tarjeta">
-        <h2>Efecto del cultivo anterior</h2>
-        <label class="inline">Cultivo
-          <select id="an-cultivo"></select>
-        </label>
-        <p class="nota">Rendimiento del cultivo elegido según lo que se sembró en el mismo lote la campaña anterior. Un registro puede contar en más de un antecesor.</p>
-        <div id="antecesor"></div>
-      </article>
-    </section>
-
-    <!-- PASTURA -->
-    <section class="panel" data-panel="pastura" role="tabpanel" hidden>
-      <p class="guia">Pasturas y avenas pastoreadas: cuántas campañas estuvo cada lote en pastura y qué se sembró después.</p>
-      <article class="tarjeta">
-        <h2>Pastura y campañas</h2>
-        <p class="nota">Campañas de cada lote en pastura y con cultivos. Campo natural y sin cultivo no cuentan.</p>
-        <div id="pastura-lotes"></div>
-      </article>
-      <article class="tarjeta">
-        <h2>Rendimiento después de pastura</h2>
-        <p class="nota">Cultivos cosechados en la campaña siguiente a una pastura. Si se sembraron sobre avena pastoreada, se muestra la cadena: pastura → avena → cultivo.</p>
-        <div id="pastura-despues"></div>
-      </article>
-      <article class="tarjeta">
-        <h2>Rendimiento después de avena pastoreada</h2>
-        <p class="nota">Avenas sin rendimiento y el cultivo que se sembró después en el mismo lote, con el nombre completo de cada combinación.</p>
-        <div id="pastoreo-avena"></div>
-      </article>
-    </section>
-
-    <!-- EVENTOS -->
-    <section class="panel" data-panel="eventos" role="tabpanel" hidden>
-      <p class="guia">Eventos climáticos registrados y cuánto cambió el rendimiento cuando ocurrieron.</p>
-      <div class="dos">
-        <article class="tarjeta">
-          <h2>Eventos por campaña</h2>
-          <p class="nota">Cantidad de registros con cada evento.</p>
-          <div class="grafico"><canvas id="c-eventos"></canvas></div>
-        </article>
-        <article class="tarjeta">
-          <h2>Impacto de eventos</h2>
-          <p class="nota">Promedio simple por registro, con evento frente a sin evento. Solo cultivos con al menos 5 registros de cada tipo.</p>
-          <div id="impacto"></div>
-        </article>
-      </div>
-    </section>
-
-    <!-- DETALLE -->
-    <section class="panel" data-panel="detalle" role="tabpanel" hidden>
-      <p class="guia">Todos los registros de la planilla con los filtros de arriba. Buscá por lote, cultivo, campaña o evento.</p>
-      <article class="tarjeta">
-        <input id="buscar" type="search" placeholder="Buscar…" aria-label="Buscar registros">
-        <div class="tabla-scroll">
-          <table id="detalle">
-            <thead>
-              <tr><th>Lote</th><th>Campaña</th><th>Cultivo</th><th class="num">Rendimiento (kg/ha)</th><th class="num">Hectáreas</th><th>Eventos</th></tr>
-            </thead>
-            <tbody></tbody>
-          </table>
-        </div>
-      </article>
-    </section>
-  </main>
-
-  <script src="app.js?v=4"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>

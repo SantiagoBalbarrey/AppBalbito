@@ -2,7 +2,18 @@
 
 const $ = (sel) => document.querySelector(sel);
 const coll = new Intl.Collator("es", { numeric: true, sensitivity: "base" });
-const PALETA = ["#2f5d3a", "#c9a227", "#8a5a2b", "#3b7ea1", "#b84a3a", "#6b4e9b", "#5f9e6e", "#d98c3f"];
+const PALETA = ["#24513a", "#c8962e", "#7a4b2a", "#3e7c91", "#a4482a", "#6e5a8e", "#7f9a6b", "#d98c3f"];
+
+// Estilo de los gráficos y mezcla de colores para el mapa del campo
+if (typeof Chart !== "undefined") {
+  Chart.defaults.font.family = "'Hanken Grotesk', system-ui, sans-serif";
+  Chart.defaults.color = "#56635a";
+  Chart.defaults.borderColor = "#dde1d8";
+}
+const PAPEL = [241, 242, 236];
+const VERDE = [36, 81, 58];
+const OXIDO_RGB = [164, 72, 42];
+const mezcla = (a, b, t) => `rgb(${a.map((x, i) => Math.round(x + (b[i] - x) * t)).join(",")})`;
 const EVENTOS = ["Granizo", "Seca", "Ramularia", "Helada", "Viento"];
 const charts = {};
 let DATA = [];
@@ -178,7 +189,9 @@ function graficoCampanas(rs) {
     }),
     borderColor: PALETA[i % PALETA.length],
     backgroundColor: PALETA[i % PALETA.length],
-    tension: 0.25,
+    tension: 0.2,
+    borderWidth: 2,
+    pointRadius: 2.5,
     spanGaps: true,
   }));
 
@@ -253,11 +266,14 @@ function mapaCalor() {
     if (v != null) { min = Math.min(min, v); max = Math.max(max, v); }
   }
 
+  // Color según el desvío frente al promedio del cultivo: verde arriba, óxido abajo, papel en el medio
+  const promedio = wavg(DATA.filter((r) => r.base === cultivo));
   const color = (v) => {
-    if (v == null) return "";
-    const t = max > min ? (v - min) / (max - min) : 1;
-    const h = 0 + t * 120; // rojo (bajo) a verde (alto)
-    return `background:hsl(${h},55%,82%)`;
+    if (v == null || !promedio) return "";
+    const t = Math.max(-1, Math.min(1, (v / promedio - 1) / 0.5));
+    const fondo = t >= 0 ? mezcla(PAPEL, VERDE, t) : mezcla(PAPEL, OXIDO_RGB, -t);
+    const texto = Math.abs(t) > 0.6 ? "#ffffff" : "#13201a";
+    return `background:${fondo};color:${texto}`;
   };
 
   const cab = "<tr><th class='lote'>Lote</th>" + campanas.map((x) => `<th>${esc(x)}</th>`).join("") + "</tr>";
