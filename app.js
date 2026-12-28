@@ -553,6 +553,16 @@ async function cargar() {
 
 // ---------- eventos ----------
 
+function mostrarPestana(id) {
+  document.querySelectorAll(".pestanas button").forEach((b) => {
+    const on = b.dataset.tab === id;
+    b.classList.toggle("activa", on);
+    b.setAttribute("aria-selected", String(on));
+  });
+  document.querySelectorAll("[data-panel]").forEach((p) => { p.hidden = p.dataset.panel !== id; });
+  Object.values(charts).forEach((c) => c.resize());
+}
+
 function iniciar() {
   $("#titulo").textContent = CONFIG.titulo;
   $("#f-cultivo").addEventListener("change", () => { poblarTipos(); render(); });
@@ -568,6 +578,9 @@ function iniciar() {
     $("#f-lote").value = "Todos";
     render();
   });
+  document.querySelectorAll(".pestanas button").forEach((b) =>
+    b.addEventListener("click", () => mostrarPestana(b.dataset.tab))
+  );
   $("#recargar").addEventListener("click", cargar);
   cargar();
 }
