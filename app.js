@@ -219,13 +219,22 @@ function graficoLotes(rs) {
     type: "bar",
     data: {
       labels: filas.map((f) => "Lote " + f.lote),
-      datasets: [{ label: `Rendimiento de ${base} (kg/ha)`, data: filas.map((f) => Math.round(f.v)), backgroundColor: "#5f9e6e" }],
+      datasets: [{
+        label: `Rendimiento de ${base} (kg/ha)`,
+        data: filas.map((f) => Math.round(f.v)),
+        backgroundColor: filas.map((f) => (f.lote === $("#f-lote").value ? "#c8962e" : "#24513a")),
+        borderRadius: 2,
+        barThickness: 12,
+      }],
     },
     options: {
       indexAxis: "y",
       maintainAspectRatio: false,
       plugins: { legend: { display: false } },
-      scales: { x: { beginAtZero: true, title: { display: true, text: "kg/ha" } } },
+      scales: {
+        x: { beginAtZero: true, grid: { color: "#e4e8df" }, title: { display: true, text: "kg/ha" } },
+        y: { grid: { display: false }, ticks: { font: { size: 12 }, autoSkip: false } },
+      },
     },
   });
 }
