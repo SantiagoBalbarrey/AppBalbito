@@ -6,31 +6,26 @@ Se publica como sitio estático con GitHub Pages. No tiene servidor, base de dat
 
 ## Qué muestra
 
-- **Resumen:** cuatro cifras (lotes, hectáreas, rendimiento promedio y eventos), el mapa del campo con el rendimiento de cada lote en cada campaña, el gráfico de rendimiento por campaña y el ranking de lotes.
-- **Por lote:** rendimiento por cultivo y campañas frente al promedio histórico del cultivo.
-- **Rotación:** historial de cada lote, con alerta cuando un cultivo se repite en campañas seguidas, y el efecto del cultivo anterior sobre el rendimiento.
-- **Pastura:** campañas en pastura por lote, qué se sembró después y el rendimiento de las avenas pastoreadas con el cultivo que siguió.
-- **Eventos:** eventos climáticos por campaña (granizo, seca, ramularia, helada, viento) y el impacto medido frente a campañas sin evento.
-- **Detalle:** todos los registros de la planilla, con buscador.
+- **Campo:** la lectura de una campaña (hectáreas y rinde de cada cultivo contra su promedio histórico, lotes que repiten cultivo y eventos) junto al mapa de rotación: cada fila es un lote, cada columna una campaña y cada color un cultivo. El botón **Rindes** pinta el mismo mapa según cuánto rindió cada cosecha.
+- **Rindes:** todas las cosechas de un cultivo campaña por campaña y los lotes ordenados según cuánto rinden frente al promedio del campo.
+- **Rotación:** rinde según el cultivo anterior, después de pastura y después de avena pastoreada.
+- **Clima:** granizo, seca, ramularia, helada y viento por campaña, y cuánto rinde quitó cada uno.
+- **Planilla:** todos los registros, con buscador, filtros y descarga para Excel.
+
+Al tocar un lote en cualquier parte se abre su **ficha**: cómo rinde cada cultivo frente al campo y su historia completa.
 
 ## Cómo se usa
 
-Los filtros de la izquierda (campaña, cultivo, tipo de cultivo y lote) cambian todo el tablero a la vez. Los filtros activos aparecen arriba como pastillas que se quitan con un toque.
-
-Se puede interactuar directamente con los gráficos y el mapa:
-
-- Tocar una **barra** del ranking filtra ese lote.
-- Tocar un **punto** del gráfico de campañas filtra esa campaña.
-- Tocar el **nombre de un lote** en el mapa filtra ese lote.
-- Tocar una **celda** del mapa abre su ficha con los cultivos de ese lote en esa campaña y sus rendimientos.
-
-Cuando hay un cultivo elegido, la cifra de rendimiento promedio muestra cuánto se aleja del promedio histórico de ese cultivo.
+- Tocar un cultivo en la lista o en la leyenda deja solo ese cultivo encendido en el mapa.
+- Las flechas de la campaña, o el encabezado de cada columna, cambian la campaña que se está leyendo.
+- La dirección de la página guarda la vista: se puede copiar y mandar por mensaje.
+- En el celular se puede agregar a la pantalla de inicio y se abre como una app.
 
 ## Fuente de datos
 
 La fuente es una pestaña de Google Sheets publicada como CSV. Cada vez que se abre la app o se toca **Actualizar**, se lee la versión más reciente de la planilla.
 
-Si la planilla no se puede leer, la app usa `data.csv`, una copia local que se actualiza a mano. En la barra lateral se indica cuál de las dos fuentes está en uso.
+Si la planilla no se puede leer, la app usa `data.csv`, una copia local que se actualiza a mano. En la barra superior se indica cuál de las dos fuentes está en uso.
 
 ### Cómo cargar datos en la planilla
 
@@ -54,20 +49,27 @@ Reglas que la app supone:
 
 ## Cómo se calculan las cifras
 
-- **Rendimiento promedio:** ponderado por hectárea. Un lote de 100 ha pesa más que uno de 10 ha.
-- **Hectáreas:** cada sector de un lote se suma una sola vez por campaña, aunque se hayan sembrado varios cultivos en ese mismo sector.
-- **Sin rendimiento:** los registros con rendimiento vacío no entran en los promedios. Los registros con `0` sí entran, porque cuentan como cultivo perdido.
-- **Doble cultivo:** cuando en una campaña un lote tiene dos cultivos (por ejemplo cebada cosechada y soja de segunda), la ficha los muestra por separado. Nunca se promedian entre sí.
-- **Cultivos agrupados:** los nombres con detalle entre paréntesis, como `Avena (con barbecho)`, se agrupan bajo su cultivo principal para los filtros. El segundo filtro, **Tipo de cultivo**, aparece cuando un cultivo tiene más de una variante.
+- **Promedios:** ponderados por hectárea y siempre dentro de un mismo cultivo. Nunca se promedian cultivos distintos.
+- **Soja de 2ª:** se compara solo con otras sojas de segunda.
+- **Porcentaje en Campo y en el mapa de rindes:** contra el promedio histórico del cultivo en el campo.
+- **Porcentaje en la ficha y en el orden de lotes:** contra el promedio del campo en la misma campaña, para no premiar a un lote por haber tenido un buen año.
+- **Hectáreas:** cada sector de un lote se suma una vez por campaña, aunque haya tenido dos cultivos.
+- **Rinde vacío:** no entra en los promedios. **Rinde 0:** entra, porque es un cultivo perdido.
+- **Repite:** mismo cultivo principal que en la campaña anterior del lote, sin contar pasturas ni verdeos sin cosecha.
+- **Eventos en una fila sin cultivo:** se asignan al cultivo cosechado en ese lote y campaña.
+- **Efecto del clima:** cada cultivo afectado se compara con los no afectados del mismo cultivo y campaña.
+- **Menos de 3 cosechas:** se muestra atenuado o plegado.
 
 ## Estructura del proyecto
 
 ```
-index.html   Estructura de la página: barra lateral, pestañas y paneles.
-style.css    Estilos y diseño responsive.
-app.js       Lectura de datos, filtros, gráficos, tablas e interacción.
-config.js    Enlace a la planilla publicada y título.
-data.csv     Copia local de respaldo de la planilla.
+index.html            Estructura de la página.
+style.css             Estilos, para computadora y celular.
+app.js                Lectura de datos, cálculos, mapa, gráficos y ficha de lote.
+config.js             Enlace a la planilla publicada y título.
+data.csv              Copia de respaldo de la planilla.
+manifest.webmanifest  Datos para instalarla en el celular.
+recursos/             Tipografía, íconos y lector de CSV.
 ```
 
 ## Publicar o modificar
@@ -76,8 +78,8 @@ data.csv     Copia local de respaldo de la planilla.
 2. Para ver la app en local, abrir `index.html` con un servidor de archivos estáticos (por ejemplo `python3 -m http.server`).
 3. Para publicar, subir el repositorio a GitHub y activar GitHub Pages desde la rama `main`, carpeta raíz.
 
-Cuando se cambian los archivos `app.js` o `style.css`, conviene subir el número de versión en `index.html` (`?v=7`, `?v=8`, etc.) para que el navegador no use la versión anterior guardada.
+Cuando se cambian los archivos `app.js` o `style.css`, conviene subir el número de versión en `index.html` (`?v=8`, `?v=9`, etc.) para que el navegador no use la versión anterior guardada.
 
 ## Tecnologías
 
-HTML, CSS y JavaScript sin frameworks. [Chart.js](https://www.chartjs.org/) para los gráficos y [PapaParse](https://www.papaparse.com/) para leer el CSV. Tipografías Instrument Serif y Hanken Grotesk.
+HTML, CSS y JavaScript sin frameworks ni servicios externos. [PapaParse](https://www.papaparse.com/) para leer el CSV y la tipografía [Archivo](https://github.com/Omnibus-Type/Archivo), de Omnibus-Type, ambos incluidos en el repositorio.
