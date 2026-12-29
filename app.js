@@ -554,16 +554,21 @@ function pintarClima() {
 
   const filas = [], sinPar = new Set();
   for (const e of EVENTOS) for (const [clase, g] of agrupar(DATA.filter((r) => r.rend != null && r.ev.includes(e)), (r) => r.clase)) {
+    const testigos = new Set();
     const difs = g.map((r) => {
-      const sanos = wavg(DATA.filter((s) => s.clase === clase && s.campana === r.campana && s.rend != null && !s.ev.length));
+      const libres = DATA.filter((s) => s.clase === clase && s.campana === r.campana && s.rend != null && !s.ev.length);
+      const sanos = wavg(libres);
+      if (sanos) libres.forEach((s) => testigos.add(s.i));
       return sanos ? { ha: r.ha, d: r.rend / sanos - 1 } : null;
     }).filter(Boolean);
-    if (difs.length) filas.push({ e, clase, base: g[0].base, n: difs.length, d: wavg(difs, "d") });
+    if (difs.length) filas.push({ e, clase, base: g[0].base, n: difs.length, m: testigos.size, d: wavg(difs, "d") });
     else sinPar.add(`${e.toLowerCase()} en ${clase.toLowerCase()}`);
   }
-  filas.sort((a, b) => (b.n >= MIN_COSECHAS) - (a.n >= MIN_COSECHAS) || a.d - b.d);
-  $("#impacto").innerHTML = filas.length ? `<table class="simple"><thead><tr><th>Evento</th><th>Cultivo</th><th class="num">Diferencia</th><th class="num">Casos</th></tr></thead><tbody>` +
-    filas.map((f) => `<tr class="${f.n < MIN_COSECHAS ? "pocos" : ""}"><td>${f.e}</td><td>${muestra(f.base)}${esc(f.clase)}</td><td class="num d ${signo(f.d)}">${pct(f.d)}</td><td class="num">${f.n}</td></tr>`).join("") + "</tbody></table>" +
+  const firme = (f) => Math.min(f.n, f.m) >= MIN_COSECHAS;
+  filas.sort((a, b) => firme(b) - firme(a) || a.d - b.d);
+  $("#impacto").innerHTML = filas.length ? `<table class="simple"><thead><tr><th>Evento</th><th>Cultivo</th><th class="num">Diferencia</th><th class="num">Afectados</th><th class="num">Sin evento</th></tr></thead><tbody>` +
+    filas.map((f) => `<tr class="${firme(f) ? "" : "pocos"}"><td>${f.e}</td><td>${muestra(f.base)}${esc(f.clase)}</td><td class="num d ${signo(f.d)}">${pct(f.d)}</td><td class="num">${f.n}</td><td class="num">${f.m}</td></tr>`).join("") + "</tbody></table>" +
+      `<p class="nota">Atenuado: hay menos de ${MIN_COSECHAS} cosechas de un lado o del otro.</p>` +
       (sinPar.size ? `<p class="nota">Sin comparación posible, porque afectó a todos los lotes de ese cultivo: ${esc([...sinPar].join(", "))}.</p>` : "")
     : `<p class="aviso">No hay lotes sin evento en las mismas campañas para comparar.</p>`;
 }
