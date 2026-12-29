@@ -118,6 +118,7 @@ function preparar() {
     const rc = REF_CAMP[claveCC(r)];
     r.vsCamp = r.rend != null && rc?.v && rc.lotes > 1 ? r.rend / rc.v - 1 : null;
   }
+  enlazarAntecesores();
   // Repite: mismo cultivo que en la campaña anterior, sin contar pasturas ni verdeos sin cosecha
   const cuenta = (r) => !SIN_COSECHA.includes(r.base) && !(VERDEOS.includes(r.base) && r.rend == null);
   const sembrado = new Set(DATA.filter(cuenta).map((r) => r.lote + "|" + r.campana + "|" + r.base));
@@ -126,6 +127,36 @@ function preparar() {
     r.repite = !!prev && cuenta(r) && sembrado.has(r.lote + "|" + prev + "|" + r.base);
   }
 }
+
+// Lo último que tuvo el lote antes de cada cultivo: primero en la misma campaña (por ejemplo, la avena
+// antes del maíz o la cebada antes de la soja de 2ª) y, si no hubo nada, lo último de la campaña anterior.
+// En los lotes con sectores, cada sector sigue su propia historia según sus hectáreas.
+function enlazarAntecesores() {
+  const celdas = agrupar(DATA, (r) => r.lote + "|" + r.campana);
+  for (const [clave, rs] of celdas) {
+    const [lote, camp] = clave.split("|");
+    const prev = celdas.get(lote + "|" + CAMPANAS[CAMPANAS.indexOf(camp) - 1]) || [];
+    rs.forEach((r, i) => {
+      r.antes = rs.slice(0, i).reverse().find((x) => x.ha === r.ha) || prev.filter((x) => x.ha === r.ha).at(-1) || null;
+      if (r.antes || !prev.length) return;
+      // Cambió la superficie: solo se enlaza si todos los sectores venían de lo mismo
+      const ultimos = [...agrupar(prev, (x) => x.ha).values()].map((g) => g.at(-1));
+      if (new Set(ultimos.map(nombreAntecesor)).size === 1) r.antes = ultimos[0];
+    });
+  }
+}
+// Nombre corto para agrupar: junta las variantes que para el cultivo siguiente son lo mismo
+function nombreAntecesor(r) {
+  if (r.clase === "Soja") return "Soja de 1ª";
+  if (r.base === "Avena") {
+    if (r.rend != null || /cosecha/i.test(r.cultivo)) return "Avena de cosecha";
+    return /vicia/i.test(r.cultivo) ? "Avena + Vicia pastoreada" : "Avena pastoreada";
+  }
+  if (r.base === "Vicia") return r.rend != null || /cosecha/i.test(r.cultivo) ? "Vicia de cosecha" : "Vicia de servicio";
+  if (r.base === "Ryegrass") return "Ryegrass pastoreado";
+  return r.clase;
+}
+const esPastoreada = (r) => !!r && /^Avena.*pastoreada$/.test(nombreAntecesor(r));
 
 const basesConRinde = () => [...agrupar(DATA.filter((r) => r.rend != null), (r) => r.base)].sort((a, b) => b[1].length - a[1].length).map(([b]) => b);
 
@@ -470,34 +501,32 @@ function barras(filas, color) {
     (pocos.length ? `<details class="mas-datos" ${firmes.length ? "" : "open"}><summary>${plural(pocos.length, "caso", "casos")} con menos de ${MIN_COSECHAS} cosechas</summary>${lista(pocos)}</details>` : "");
 }
 const listaLotes = (g) => g.map((r) => `<button type="button" class="lote" data-lote="${esc(r.lote)}" data-camp="${r.campana}">${esc(r.lote)} <small>${corta(r.campana)}</small></button>`).join("");
-const aFilas = (m, conLotes = true) => [...m].map(([k, g]) => ({ k, n: g.length, v: wavg(g), base: g[0].base, lotes: conLotes ? `<details><summary>${plural(g.length, "cosecha", "cosechas")}</summary><div>${listaLotes(g)}</div></details>` : plural(g.length, "cosecha", "cosechas") }))
+const frenteAlCampo = (g) => { const d = wavg(g, "vsCamp"); return d == null ? "" : `, <span class="d ${signo(d)}">${pct(d)}</span> frente al campo`; };
+const aFilas = (m, conLotes = true) => [...m].map(([k, g]) => ({ k, n: g.length, v: wavg(g), base: g[0].base, lotes: conLotes ? `<details><summary>${plural(g.length, "cosecha", "cosechas")}${frenteAlCampo(g)}</summary><div>${listaLotes(g)}</div></details>` : plural(g.length, "cosecha", "cosechas") }))
   .filter((f) => f.v != null).sort((a, b) => (b.n >= MIN_COSECHAS) - (a.n >= MIN_COSECHAS) || b.v - a.v);
 
 function pintarRotacion() {
   const b = cultivoRinde();
   chipsCultivo("#a-cultivos", b);
-  const celdas = agrupar(DATA, (r) => r.lote + "|" + r.campana);
-  const previa = (r) => celdas.get(r.lote + "|" + CAMPANAS[CAMPANAS.indexOf(r.campana) - 1]) || [];
+  const cosechas = DATA.filter((r) => r.base === b && r.rend != null);
+  const nota = `Según lo último que tuvo el lote justo antes de sembrar, aunque haya sido un verdeo de la misma campaña. El porcentaje compara con el promedio del campo en esos mismos años.`;
 
-  const porClase = agrupar(DATA.filter((r) => r.base === b && r.rend != null), (r) => r.clase);
+  const porClase = agrupar(cosechas, (r) => r.clase);
   $("#antecesor").innerHTML = [...porClase].sort(([a], [z]) => a.length - z.length).map(([clase, rs]) => {
-    const g = new Map();
-    for (const r of rs) for (const p of new Set(previa(r).map((x) => x.cultivo || "Sin cultivo"))) g.has(p) ? g.get(p).push(r) : g.set(p, [r]);
-    const filas = aFilas(g, false);
-    return `<h2>${esc(clase)} según lo que hubo antes</h2><p class="nota">Rinde promedio en kg/ha según el cultivo de la campaña anterior en el mismo lote. Si hubo dos, la cosecha cuenta en ambos.</p>` +
-      (filas.length ? barras(filas) : `<p class="aviso">No hay campañas anteriores para comparar.</p>`);
+    const con = rs.filter((r) => r.antes && r.antes.base !== "Sin cultivo");
+    const sin = rs.length - con.length;
+    return `<h2>${esc(clase)} según lo que hubo justo antes</h2><p class="nota">${nota}</p>` +
+      (con.length ? barras(aFilas(agrupar(con, (r) => nombreAntecesor(r.antes)))) : `<p class="aviso">No hay datos de lo que hubo antes.</p>`) +
+      (sin ? `<p class="nota">${plural(sin, "cosecha queda", "cosechas quedan")} afuera porque no se sabe qué hubo antes.</p>` : "");
   }).join("");
 
   const tras = new Map(), avena = new Map();
   const sumar = (m, k, r) => (m.has(k) ? m.get(k).push(r) : m.set(k, [r]));
-  for (const r of DATA) {
-    if (r.rend == null || r.base !== b) continue;
-    const prev = previa(r);
-    // "sobre avena … pastoreo": la avena es de la misma campaña
-    const misma = /sobre avena.*pastore/i.test(r.cultivo) ? celdas.get(r.lote + "|" + r.campana).filter((a) => a.base === "Avena" && a.rend == null) : [];
-    if (prev.some((p) => p.base === "Pastura")) sumar(tras, (misma.length ? misma[0].cultivo + " → " : "") + r.cultivo, r);
-    const antes = new Set([...misma, ...prev.filter((p) => p.base === "Avena" && p.rend == null)].map((a) => a.cultivo));
-    for (const a of antes) sumar(avena, a + " → " + r.cultivo, r);
+  for (const r of cosechas) {
+    const a = r.antes, aa = a?.antes;
+    if (a?.base === "Pastura") sumar(tras, "Pastura → " + r.clase, r);
+    else if (aa?.base === "Pastura" && VERDEOS.includes(a.base) && a.rend == null) sumar(tras, `Pastura → ${nombreAntecesor(a)} → ${r.clase}`, r);
+    if (esPastoreada(a)) sumar(avena, `${aa && aa.base !== "Sin cultivo" ? nombreAntecesor(aa) + " → " : ""}${nombreAntecesor(a).replace(" pastoreada", "")} → ${r.clase}`, r);
   }
   const vacio = `<p class="aviso">No hay casos de ${esc(b.toLowerCase())} en la planilla.</p>`;
   $$(".cult-rot").forEach((x) => { x.textContent = b; });

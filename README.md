@@ -8,7 +8,7 @@ Se publica como sitio estático con GitHub Pages. No tiene servidor, base de dat
 
 - **Campo:** la lectura de una campaña (hectáreas y rinde de cada cultivo contra su promedio histórico, lotes que repiten cultivo y eventos) junto al mapa de rotación: cada fila es un lote, cada columna una campaña y cada color un cultivo. El botón **Rindes** muestra en el mismo mapa cuánto se alejó cada cosecha del promedio histórico de su cultivo, en %; al tocar un cultivo se ven sus kg/ha.
 - **Rindes:** todas las cosechas de un cultivo campaña por campaña y los lotes ordenados según cuánto rinden frente al promedio del campo.
-- **Rotación:** rinde según el cultivo anterior, después de pastura y después de avena pastoreada.
+- **Rotación:** rinde según lo que hubo justo antes en el lote, después de pastura y después de avena pastoreada.
 - **Clima:** lluvia mes a mes de cada campaña, granizo, seca, ramularia, helada y viento por campaña, y cuánto rinde quitó cada uno.
 - **Planilla:** todos los registros, con buscador, filtros y descarga para Excel.
 
@@ -61,6 +61,7 @@ La API gratuita de Open-Meteo es para uso no comercial.
 - **Porcentaje en la ficha y en el orden de lotes:** contra el promedio del campo en la misma campaña, para no premiar a un lote por haber tenido un buen año.
 - **Hectáreas:** cada sector de un lote se suma una vez por campaña, aunque haya tenido dos cultivos.
 - **Rinde vacío:** no entra en los promedios. **Rinde 0:** entra, porque es un cultivo perdido.
+- **Lo que hubo antes:** lo último que tuvo el lote justo antes de sembrar. Puede ser un cultivo de la misma campaña (la avena antes del maíz, la cebada antes de la soja de 2ª) o el último de la campaña anterior.
 - **Repite:** mismo cultivo principal que en la campaña anterior del lote, sin contar pasturas ni verdeos sin cosecha.
 - **Eventos en una fila sin cultivo:** se asignan al cultivo cosechado en ese lote y campaña.
 - **Efecto del clima:** cada cultivo afectado se compara con los no afectados del mismo cultivo y campaña.
