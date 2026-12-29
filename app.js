@@ -32,6 +32,7 @@ const estiloCultivo = (b) => CULTIVOS[b] || ["#8b958f", "#ffffff", b.slice(0, 2)
 
 let DATA = [];
 let CAMPANAS = [];
+let AVISOS = [];    // datos de la planilla para revisar
 let LOTES = [];
 let REF = {};       // promedio histórico por clase
 let REF_CAMP = {};  // promedio por clase y campaña
@@ -51,11 +52,11 @@ const agrupar = (rs, f) => { const g = new Map(); for (const r of rs) { const k 
 const muestra = (b) => `<i class="muestra" style="background:${estiloCultivo(b)[0]}"></i>`;
 const botonLote = (l, c = "") => `<button type="button" class="lote" data-lote="${esc(l)}" data-camp="${esc(c)}">${esc(l)}</button>`;
 
-// Acepta "22,5" y "22.5"
+// Acepta "22,5", "22.5" y miles con punto: "5.200" y "5.200,5"
 function num(s) {
   let t = String(s ?? "").trim();
   if (!t) return null;
-  if (t.includes(",")) t = t.replace(/\./g, "").replace(",", ".");
+  if (t.includes(",") || /^\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, "").replace(",", ".");
   const n = Number(t);
   return Number.isFinite(n) ? n : null;
 }
@@ -67,12 +68,33 @@ function cultivoBase(c) {
   return reglas.find(([re]) => re.test(c))?.[1] || c.split(" (")[0];
 }
 // La soja de segunda se compara solo contra otras de segunda
-const claseDe = (c, base) => (/^soja\s*2/i.test(c) ? "Soja de 2ª" : base);
+const claseDe = (c, base) => (/^soja\s*(de\s*)?(2|segunda)/i.test(c) ? "Soja de 2ª" : base);
+
+// Errores de carga más probables. No cambia ningún dato: solo avisa
+const RINDE_MIN = 100, RINDE_MAX = 20000;
+function revisarFila(f, fila) {
+  const [lote, campana, cultivo, rinde, ha, eventos] = [0, 1, 2, 3, 4, 5].map((k) => String(f[k] ?? "").trim());
+  const v = num(rinde), h = num(ha), a = [];
+  const aviso = (texto) => a.push({ fila, lote, campana, texto });
+  const [, y1, y2] = campana.match(/^(\d{4})-(\d{4})$/) || [];
+  if (!y1 || Number(y2) !== Number(y1) + 1) aviso(`la campaña "${campana}" no tiene la forma 2025-2026`);
+  if (rinde && v == null) aviso(`el rinde "${rinde}" no es un número y no se cuenta`);
+  if (v != null && v !== 0 && v < RINDE_MIN) aviso(`rinde de ${rinde}: ¿está en toneladas? Va en kg/ha, por ejemplo 5200`);
+  if (v > RINDE_MAX) aviso(`rinde de ${rinde} kg/ha: parece demasiado alto`);
+  if (ha && h == null) aviso(`las hectáreas "${ha}" no son un número`);
+  if (v != null && !h) aviso("tiene rinde pero no hectáreas, y no entra en los promedios");
+  if (cultivo && !CULTIVOS[cultivoBase(cultivo)]) aviso(`el cultivo "${cultivo}" no se reconoce`);
+  for (const e of eventos.split(",").map((x) => x.trim()).filter(Boolean)) if (!EVENTOS.includes(e)) aviso(`el evento "${e}" no se reconoce`);
+  return a;
+}
 
 function parsear(texto) {
-  const filas = Papa.parse(texto.trim(), { skipEmptyLines: true }).data.slice(1)
-    .filter((f) => String(f[0] ?? "").trim())
-    .map((f, i) => {
+  AVISOS = [];
+  // Se guarda el número de fila de la planilla antes de descartar las vacías
+  const filas = Papa.parse(texto.trimEnd()).data.map((f, k) => [f, k + 1]).slice(1)
+    .filter(([f]) => String(f[0] ?? "").trim())
+    .map(([f, fila], i) => {
+      AVISOS.push(...revisarFila(f, fila));
       const cultivo = (f[2] || "").trim();
       const base = cultivoBase(cultivo);
       return {
@@ -705,6 +727,14 @@ async function leer(url, encabezado = /^\s*"?Lote/i) {
     return encabezado.test(t.replace(/^\ufeff/, "")) ? t.replace(/^\ufeff/, "") : null;
   } catch { return null; }
 }
+function pintarAvisos() {
+  const caja = $("#avisos-carga");
+  caja.hidden = !AVISOS.length;
+  caja.innerHTML = AVISOS.length ? `<summary>${plural(AVISOS.length, "dato para revisar", "datos para revisar")} en la planilla</summary><ul>` +
+    AVISOS.slice(0, 50).map((a) => `<li><b>Fila ${a.fila}, lote ${esc(a.lote)}, ${esc(a.campana)}:</b> ${esc(a.texto)}</li>`).join("") +
+    `</ul>${AVISOS.length > 50 ? `<p>Y ${AVISOS.length - 50} más.</p>` : ""}` : "";
+}
+
 async function cargar() {
   const boton = $("#recargar");
   boton.disabled = true;
@@ -719,6 +749,7 @@ async function cargar() {
   opciones("#c-campana", [...CAMPANAS].reverse(), "", E.campana, (c) => "Campaña " + c);
   const hora = new Date().toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit", hour12: false });
   $("#origen").textContent = vivo ? `Planilla leída ${hora}` : "Sin conexión con la planilla: copia guardada";
+  pintarAvisos();
   document.body.classList.add("listo");
   render();
   cargarLluvia();

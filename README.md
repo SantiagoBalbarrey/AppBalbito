@@ -40,6 +40,8 @@ Cada fila es un cultivo de un lote en una campaña, con estas columnas:
 | Hectáreas (ha) | Superficie del sector. |
 | Eventos | Eventos separados por coma: `Granizo, Seca, Ramularia, Helada, Viento`. |
 
+Si encuentra un dato dudoso (un rinde en toneladas, una campaña mal escrita, un cultivo que no reconoce), la app muestra un aviso con el número de fila. No lo corrige ni lo descarta por su cuenta.
+
 Reglas que la app supone:
 
 - **Pastura** no es un cultivo: no lleva rendimiento.
@@ -76,6 +78,7 @@ app.js                Lectura de datos, cálculos, mapa, gráficos y ficha de lo
 config.js             Enlace a la planilla publicada y título.
 data.csv              Copia de respaldo de la planilla.
 manifest.webmanifest  Datos para instalarla en el celular.
+tests/                Pruebas de los cálculos.
 recursos/             Tipografía, íconos y lector de CSV.
 ```
 
@@ -86,6 +89,14 @@ recursos/             Tipografía, íconos y lector de CSV.
 3. Para publicar, subir el repositorio a GitHub y activar GitHub Pages desde la rama `main`, carpeta raíz.
 
 Cuando se cambian los archivos `app.js` o `style.css`, conviene subir el número de versión en `index.html` (`?v=8`, `?v=9`, etc.) para que el navegador no use la versión anterior guardada.
+
+## Pruebas
+
+Los cálculos tienen pruebas automáticas, que GitHub ejecuta en cada cambio. Para correrlas en la computadora, con Node 22:
+
+```
+node --test tests/*.test.js
+```
 
 ## Tecnologías
 
